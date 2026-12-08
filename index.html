@@ -562,6 +562,37 @@
       object-fit: cover;
     }
 
+    .car-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 12px 0;
+      background: var(--surface);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .car-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .car-tab {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .car-tab.active {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border-color: transparent;
+    }
+
     /* Blog Posts List */
     .post-grid {
       display: grid;
@@ -586,6 +617,39 @@
       padding: 16px;
       box-shadow: var(--shadow);
       min-width: 0;
+      overflow: hidden;
+    }
+
+    .post-card.has-thumb {
+      padding: 0;
+      gap: 0;
+    }
+
+    .post-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .post-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      flex: 1;
+    }
+
+    .post-card.has-thumb .post-link {
+      margin: 0;
+      padding: 0 16px 16px;
     }
 
     .post-meta {
@@ -640,6 +704,122 @@
       align-items: center;
       gap: 4px;
       margin-top: 2px;
+    }
+
+    /* Reviews */
+    .review-score {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .review-score .stars {
+      color: var(--accent);
+      letter-spacing: 1px;
+      font-size: 13px;
+    }
+
+    .review-score .score-num {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .review-score .score-count {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .review-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .review-keyword {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .review-keyword span {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .review-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .review-card .stars {
+      color: var(--accent);
+      font-size: 12.5px;
+      letter-spacing: 1px;
+    }
+
+    .review-text {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.65;
+      white-space: pre-line;
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+      margin-top: 2px;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .review-more {
+      display: flex;
+      justify-content: center;
+      margin-top: 14px;
     }
 
     /* Location & Map */
@@ -764,6 +944,7 @@
         <a href="#about">소개</a>
         <a href="#services">주요 시공</a>
         <a href="#works">작업 기록</a>
+        <a href="#reviews">후기</a>
         <a href="#location">오시는 길</a>
       </nav>
     </div>
@@ -908,27 +1089,39 @@
       </div>
 
       <div class="showcase-card">
+        <div class="car-tabs" role="tablist" aria-label="차종별 갤러리">
+          <button class="car-tab active" type="button" role="tab" aria-selected="true" data-series="camry">토요타 캠리 (1H1)</button>
+          <button class="car-tab" type="button" role="tab" aria-selected="false" data-series="seltos">기아 셀토스 (SWP)</button>
+        </div>
         <div class="showcase-main">
           <img id="showcase-img" src="camry-reflection.jpg" alt="토요타 캠리(1H1) 광택 및 세라믹 코팅 완료 측면 리플렉션" />
           <div class="showcase-caption" id="showcase-cap">토요타 캠리 (1H1) · 측면 리플렉션</div>
         </div>
-        <div class="thumb-strip">
-          <button class="thumb-btn active" type="button" data-src="camry-reflection.jpg" data-cap="토요타 캠리 (1H1) · 측면 리플렉션">
-            <img src="camry-reflection.jpg" alt="캠리 측면 리플렉션" />
-          </button>
-          <button class="thumb-btn" type="button" data-src="camry-rear.jpg" data-cap="토요타 캠리 XLE · 후측면 광도 확인">
-            <img src="camry-rear.jpg" alt="캠리 후측면" />
-          </button>
-          <button class="thumb-btn" type="button" data-src="camry-taillight.jpg" data-cap="테일램프 복원 · 클리어한 광택 마감">
-            <img src="camry-taillight.jpg" alt="캠리 테일램프" />
-          </button>
-          <button class="thumb-btn" type="button" data-src="camry-engine.jpg" data-cap="엔진룸 디테일 클리닝 완료">
-            <img src="camry-engine.jpg" alt="캠리 엔진룸" />
-          </button>
-        </div>
+        <div class="thumb-strip" id="thumb-strip"></div>
       </div>
 
       <div class="post-grid" id="post-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="reviews" class="block">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Reviews · Naver Place</div>
+          <h2 class="section-title">고객 후기</h2>
+          <p class="section-desc">네이버 플레이스에 남겨주신 실제 방문자 리뷰입니다.</p>
+        </div>
+        <div class="review-score" id="review-score" aria-live="polite">
+          <span class="stars">★★★★★</span>
+          <span class="score-num">5.0</span>
+          <span class="score-count">방문자 리뷰 13개</span>
+        </div>
+      </div>
+
+      <div class="review-keywords" id="review-keywords"></div>
+      <div class="review-grid" id="review-grid" aria-live="polite"></div>
+      <div class="review-more">
+        <a class="chip-link" href="https://m.place.naver.com/place/2092099689/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스에서 리뷰 전체 보기 →</a>
+      </div>
     </section>
 
     <section id="location" class="block">
@@ -1011,18 +1204,79 @@
         });
       });
 
+      /* 작업 갤러리 — 차종 탭으로 전환 */
       const showcaseImg = document.getElementById("showcase-img");
       const showcaseCap = document.getElementById("showcase-cap");
-      const thumbBtns = document.querySelectorAll(".thumb-btn");
+      const thumbStrip = document.getElementById("thumb-strip");
+      const carTabs = document.querySelectorAll(".car-tab");
 
-      thumbBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          thumbBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          showcaseImg.src = btn.dataset.src;
-          showcaseCap.textContent = btn.dataset.cap;
+      const GALLERY = {
+        camry: {
+          name: "토요타 캠리 (1H1)",
+          shots: [
+            { src: "camry-reflection.jpg", cap: "토요타 캠리 (1H1) · 측면 리플렉션", alt: "캠리 측면 리플렉션" },
+            { src: "camry-rear.jpg", cap: "토요타 캠리 XLE · 후측면 광도 확인", alt: "캠리 후측면" },
+            { src: "camry-taillight.jpg", cap: "테일램프 복원 · 클리어한 광택 마감", alt: "캠리 테일램프" },
+            { src: "camry-engine.jpg", cap: "엔진룸 디테일 클리닝 완료", alt: "캠리 엔진룸" }
+          ]
+        },
+        seltos: {
+          name: "기아 셀토스 (SWP)",
+          shots: [
+            { src: "images/seltos-1.jpg", cap: "기아 셀토스 (SWP) · 매장 입고 전", alt: "셀토스 매장 입고 전 전경" },
+            { src: "images/seltos-2.jpg", cap: "본넷 리플렉션 · 광택 마감 확인", alt: "셀토스 본넷 리플렉션" },
+            { src: "images/seltos-3.jpg", cap: "후측면 · 도장면 광도", alt: "셀토스 후측면" },
+            { src: "images/seltos-4.jpg", cap: "테일램프 · 클리어한 마감 디테일", alt: "셀토스 테일램프" }
+          ]
+        }
+      };
+
+      function renderGallery(key) {
+        const series = GALLERY[key] || GALLERY.camry;
+        if (!thumbStrip || !showcaseImg || !showcaseCap) return;
+
+        thumbStrip.textContent = "";
+        series.shots.forEach((shot, index) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "thumb-btn" + (index === 0 ? " active" : "");
+          btn.setAttribute("aria-label", shot.cap);
+
+          const img = document.createElement("img");
+          img.src = shot.src;
+          img.alt = shot.alt;
+          img.loading = "lazy";
+          btn.append(img);
+
+          btn.addEventListener("click", () => {
+            thumbStrip.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            showcaseImg.src = shot.src;
+            showcaseImg.alt = shot.alt;
+            showcaseCap.textContent = shot.cap;
+          });
+
+          thumbStrip.append(btn);
+        });
+
+        showcaseImg.src = series.shots[0].src;
+        showcaseImg.alt = series.shots[0].alt;
+        showcaseCap.textContent = series.shots[0].cap;
+      }
+
+      carTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          carTabs.forEach((t) => {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+          renderGallery(tab.dataset.series);
         });
       });
+
+      renderGallery("camry");
 
       /* 블로그 작업 기록 — posts.json(매일 자동 갱신)을 읽어 그리고, 못 읽으면 기본 글 4개를 보여줍니다. */
       const postGrid = document.getElementById("post-grid");
@@ -1086,7 +1340,21 @@
           card.target = "_blank";
           card.rel = "noopener noreferrer";
 
+          if (post.image) {
+            card.classList.add("has-thumb");
+            const thumb = document.createElement("div");
+            thumb.className = "post-thumb";
+            const thumbImg = document.createElement("img");
+            thumbImg.src = post.image;
+            thumbImg.alt = (post.car || "작업 기록") + " 작업 사진";
+            thumbImg.loading = "lazy";
+            thumbImg.decoding = "async";
+            thumb.append(thumbImg);
+            card.append(thumb);
+          }
+
           const body = document.createElement("div");
+          body.className = "post-body";
 
           const meta = document.createElement("div");
           meta.className = "post-meta";
@@ -1128,6 +1396,102 @@
       }
 
       loadPosts();
+
+      /* 고객 후기 — reviews.json(네이버 플레이스 방문자 리뷰)을 읽어 그립니다. */
+      const reviewGrid = document.getElementById("review-grid");
+      const reviewKeywords = document.getElementById("review-keywords");
+      const reviewScore = document.getElementById("review-score");
+
+      function starsOf(rating) {
+        const rounded = Math.round(Number(rating) || 0);
+        return "★★★★★".slice(0, rounded) + "☆☆☆☆☆".slice(0, 5 - rounded);
+      }
+
+      function formatReviewDate(value) {
+        const text = String(value || "").slice(0, 10);
+        return text ? text.replace(/-/g, ".") : "";
+      }
+
+      function renderReviews(data) {
+        if (!reviewGrid) return;
+        const list = data && Array.isArray(data.reviews) ? data.reviews : [];
+        const summary = (data && data.summary) || {};
+
+        if (reviewScore && summary.rating) {
+          reviewScore.textContent = "";
+          const stars = document.createElement("span");
+          stars.className = "stars";
+          stars.textContent = starsOf(summary.rating);
+          const num = document.createElement("span");
+          num.className = "score-num";
+          num.textContent = Number(summary.rating).toFixed(1);
+          const count = document.createElement("span");
+          count.className = "score-count";
+          count.textContent = "방문자 리뷰 " + (summary.visitorReviewCount || summary.ratingCount || list.length) + "개";
+          reviewScore.append(stars, num, count);
+        }
+
+        if (reviewKeywords) {
+          reviewKeywords.textContent = "";
+          (Array.isArray(data && data.keywords) ? data.keywords : []).slice(0, 5).forEach((item) => {
+            const chip = document.createElement("span");
+            chip.className = "review-keyword";
+            chip.textContent = item.keyword;
+            const num = document.createElement("span");
+            num.textContent = " " + item.count;
+            chip.append(num);
+            reviewKeywords.append(chip);
+          });
+        }
+
+        reviewGrid.textContent = "";
+
+        if (!list.length) {
+          const empty = document.createElement("p");
+          empty.className = "post-empty";
+          empty.textContent = "후기를 불러오지 못했습니다. 아래 ‘네이버 플레이스에서 리뷰 전체 보기’에서 확인하실 수 있습니다.";
+          reviewGrid.append(empty);
+          return;
+        }
+
+        list.forEach((review) => {
+          const card = document.createElement("article");
+          card.className = "review-card";
+
+          const stars = document.createElement("div");
+          stars.className = "stars";
+          stars.textContent = starsOf(review.rating);
+
+          const text = document.createElement("p");
+          text.className = "review-text";
+          text.textContent = review.text || "";
+          text.title = review.text || "";
+
+          const meta = document.createElement("div");
+          meta.className = "review-meta";
+          const author = document.createElement("span");
+          author.className = "review-author";
+          author.textContent = review.author || "네이버 방문자";
+          const date = document.createElement("span");
+          date.textContent = formatReviewDate(review.date);
+          meta.append(author, date);
+
+          card.append(stars, text, meta);
+          reviewGrid.append(card);
+        });
+      }
+
+      async function loadReviews() {
+        try {
+          const res = await fetch("reviews.json", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          renderReviews(await res.json());
+        } catch (err) {
+          renderReviews(null);
+        }
+      }
+
+      loadReviews();
     })();
   </script>
 </body>
