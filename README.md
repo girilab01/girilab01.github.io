@@ -10,8 +10,12 @@ GitHub Pages로 https://girilab01.github.io/ 에서 서비스됩니다.
 | `index.html` | 홈페이지 본문 (한 페이지 구성: 소개 · 주요 시공 · 작업 기록 · 오시는 길) |
 | `posts.json` | 네이버 블로그 최신 글 6개 (제목 · 주소 · 날짜 · 요약). `scripts/update_blog.py`가 생성 |
 | `scripts/update_blog.py` | 네이버 블로그 RSS(`https://rss.blog.naver.com/giri_hun.xml`)를 읽어 `posts.json` 갱신 |
-| `.github/workflows/sync-blog.yml` | 매일 03:00(KST) RSS 동기화 → `posts.json` 변경 시 자동 커밋 |
 | `logo.jpg`, `camry-*.jpg` | 로고와 토요타 캠리 작업 사진 |
+
+매일 새 글 반영은 Pickle 예약 작업(`🔄 기리 랩 블로그 자동 동기화`, 매일 03:10)이
+`scripts/update_blog.py`를 돌려 `posts.json`이 바뀌었을 때만 커밋·푸시합니다.
+(저장소 안 GitHub Actions 워크플로우는 Pickle의 GitHub 앱에 `workflows` 권한이 없어 올릴 수 없었습니다.
+나중에 그 권한을 켜면 `.github/workflows/sync-blog.yml`을 그대로 넣어 Actions로 옮길 수 있습니다.)
 
 ## 블로그 동기화
 
