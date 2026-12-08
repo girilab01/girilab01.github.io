@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>기리 랩 · GIRI Lab — 부산 금정구 1인 자동차 디테일링 샵</title>
+
+  <meta name="description" content="부산 금정구 남산동, 1인 책임 시공·사전 예약제 자동차 디테일링 샵 기리 랩(GIRI Lab). 광택·세라믹 코팅·유리 복원·PPF·디테일 차량관리. 매일 09:00~21:00, 무료 주차, 남산역 2번 출구 도보 5분." />
+  <meta name="theme-color" content="#111316" />
+  <link rel="canonical" href="https://girilab01.github.io/" />
+  <link rel="icon" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="기리 랩 · GIRI Lab" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="기리 랩 · GIRI Lab — 부산 금정구 1인 자동차 디테일링 샵" />
+  <meta property="og:description" content="과정은 생략하지 않고, 도장면 상태에 맞춘 정직한 시공. 광택·세라믹 코팅·유리 복원·PPF·디테일 차량관리." />
+  <meta property="og:url" content="https://girilab01.github.io/" />
+  <meta property="og:image" content="https://girilab01.github.io/camry-reflection.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "기리 랩",
+    "alternateName": "기리 디테일링 랩 (GIRI Lab)",
+    "url": "https://girilab01.github.io/",
+    "image": "https://girilab01.github.io/camry-reflection.jpg",
+    "logo": "https://girilab01.github.io/logo.jpg",
+    "telephone": "+82-10-7231-7219",
+    "description": "부산 금정구 남산동의 1인 책임 시공·사전 예약제 자동차 디테일링 샵. 광택, 세라믹 코팅, 유리 복원, PPF, 디테일 차량관리.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "중앙대로 1988 1층",
+      "addressLocality": "금정구",
+      "addressRegion": "부산광역시",
+      "addressCountry": "KR"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 35.261844, "longitude": 129.09199 },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "09:00",
+      "closes": "21:00"
+    },
+    "sameAs": [
+      "https://blog.naver.com/giri_hun",
+      "https://www.instagram.com/giri_lab_hun/",
+      "https://www.threads.com/@giri_lab_hun"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f7f8;
+      --surface: #ffffff;
+      --surface-alt: #eef0f3;
+      --text: #141619;
+      --muted: #5c6370;
+      --border: #e1e4e8;
+      --hero-bg: #111316;
+      --hero-text: #f7f8fa;
+      --hero-muted: #a6adb8;
+      --accent: #9a7b4f;
+      --accent-soft: rgba(154, 123, 79, 0.12);
+      --pill-bg: #141619;
+      --pill-text: #ffffff;
+      --shadow: 0 6px 24px rgba(17, 19, 22, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d0f12;
+        --surface: #16191e;
+        --surface-alt: #1f232a;
+        --text: #f2f4f7;
+        --muted: #9aa2b1;
+        --border: #272c35;
+        --hero-bg: #090b0d;
+        --hero-text: #f7f8fa;
+        --hero-muted: #98a0ad;
+        --accent: #c9a875;
+        --accent-soft: rgba(201, 168, 117, 0.15);
+        --pill-bg: #f2f4f7;
+        --pill-text: #111316;
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: calc(36px + env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 19, 22, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f7f8fa;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 54px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mini img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-mini-title {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: #c2c8d1;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      white-space: nowrap;
+      padding: 4px 2px;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      padding: 36px 0 42px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 52px 0 56px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      color: #d6dbe3;
+      margin-bottom: 16px;
+    }
+
+    .hero-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c9a875;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 38px);
+      line-height: 1.28;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--hero-muted);
+      margin-bottom: 24px;
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #111316;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #f7f8fa;
+    }
+
+    .hero-card {
+      background: #181b20;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .hero-logo-wrap {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0e1012;
+    }
+
+    .hero-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-meta-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+    }
+
+    .hero-meta-row strong {
+      display: block;
+      font-size: 14px;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .hero-meta-row span {
+      color: var(--hero-muted);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 36px 0 8px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-family: "Barlow Condensed", "Pretendard", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Philosophy Card */
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .story-card {
+        grid-template-columns: 1.2fr 0.8fr;
+        padding: 26px;
+        align-items: center;
+      }
+    }
+
+    .story-text p {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .story-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-points {
+      display: grid;
+      gap: 10px;
+    }
+
+    .point-item {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .point-item strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .point-item span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Services Tabs & Cards */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+      border-color: transparent;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .service-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .service-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .service-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Gallery Showcase */
+    .showcase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .showcase-main {
+      position: relative;
+      background: #111316;
+      aspect-ratio: 16 / 10;
+      max-height: 400px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .showcase-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .showcase-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: rgba(17, 19, 22, 0.78);
+      color: #ffffff;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      backdrop-filter: blur(6px);
+    }
+
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 12px;
+      background: var(--surface-alt);
+    }
+
+    .thumb-btn {
+      border: 2px solid transparent;
+      border-radius: 8px;
+      overflow: hidden;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--accent);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Blog Posts List */
+    .post-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .post-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .post-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .post-car {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .post-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .post-empty {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .post-card p {
+      font-size: 13px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .post-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    /* Location & Map */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .location-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+      }
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      font-size: 14px;
+      align-items: start;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .map-actions {
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 36px;
+      padding: 24px 0 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .channel-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (min-width: 640px) {
+      .footer-note {
+        text-align: right;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-mini">
+        <img src="logo.jpg" alt="GIRI Lab 로고" />
+        <span class="brand-mini-title">GIRI LAB</span>
+      </div>
+      <nav class="nav-links" aria-label="섹션 이동">
+        <a href="#about">소개</a>
+        <a href="#services">주요 시공</a>
+        <a href="#works">작업 기록</a>
+        <a href="#location">오시는 길</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="hero-dot"></span>
+          <span>부산 금정구 남산동 · 1인 책임 시공 · 사전 예약제</span>
+        </div>
+        <h1>과정은 생략하지 않고,<br />도장면 상태에 맞춘 정직한 시공</h1>
+        <p class="hero-sub">
+          한 번에 여러 대를 빠르게 처리하기보다, 입고된 차량 한 대 한 대에 충분한 시간을 들여 작업하는 부산 금정구 1인 자동차 디테일링 샵 <strong>기리 랩(GIRI Lab)</strong>입니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:01072317219">📞 전화 예약 · 010-7231-7219</a>
+          <a class="btn btn-outline" href="https://naver.me/FpwCe94I">네이버 플레이스 보기</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-logo-wrap">
+          <img src="logo.jpg" alt="기리 랩 공식 심볼 로고" />
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:17px;">기리 랩 · 기리 디테일링 랩</div>
+          <div style="font-size:13px;color:var(--hero-muted);margin-top:2px;">부산 금정구 중앙대로 1988 1층</div>
+        </div>
+        <div class="hero-meta-row">
+          <div>
+            <strong>1인 전담</strong>
+            <span>처음부터 출고까지</span>
+          </div>
+          <div>
+            <strong>무료 주차</strong>
+            <span>건물 옆 전용 공간</span>
+          </div>
+          <div>
+            <strong>09:00–21:00</strong>
+            <span>사전 예약제 운영</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="about" class="block">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">About GIRI Lab</div>
+          <h2 class="section-title">셀프 세차에서 시작해 4년의 외장 관리까지</h2>
+        </div>
+      </div>
+
+      <div class="story-card">
+        <div class="story-text">
+          <p>
+            셀프 세차와 디테일링이 좋아서 시작해 4년간 수입차 외장 관리를 담당해 오며 쌓은 경험을 바탕으로 기리 랩을 운영하고 있습니다.
+          </p>
+          <p>
+            차량마다 도장면 두께, 스월(세차 기스) 깊이, 워터스팟 상태가 모두 다릅니다. 정해진 틀에 맞추기보다 입고 직후 LED 조명으로 도장면을 먼저 꼼꼼히 확인한 뒤, 차량 상태에 맞는 공정과 약제를 선택해 작업합니다.
+          </p>
+        </div>
+        <div class="story-points">
+          <div class="point-item">
+            <strong>입고부터 출고까지 1인 책임 시공</strong>
+            <span>상담한 작업자가 직접 전처리·광택·코팅을 진행합니다.</span>
+          </div>
+          <div class="point-item">
+            <strong>작업 과정 투명 공개</strong>
+            <span>블로그에 입고 상태, 공정, 완료 리플렉션과 엔진룸까지 기록합니다.</span>
+          </div>
+          <div class="point-item">
+            <strong>남산역 도보 5분 · 건물 옆 무료 주차</strong>
+            <span>중앙대로변 위치로 접근성이 좋고 주차가 편합니다.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="block">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Services</div>
+          <h2 class="section-title">주요 시공 안내</h2>
+          <p class="section-desc">차량 상태와 운행 환경에 맞춰 상담 후 진행합니다.</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="시공 카테고리">
+        <button class="tab-btn active" data-filter="all" type="button">전체</button>
+        <button class="tab-btn" data-filter="polish" type="button">광택 · 코팅</button>
+        <button class="tab-btn" data-filter="glass" type="button">유리 · PPF</button>
+        <button class="tab-btn" data-filter="care" type="button">차량관리 · 왁스</button>
+      </div>
+
+      <div class="service-grid">
+        <article class="service-card" data-cat="polish">
+          <span class="service-tag">광택 · 코팅</span>
+          <h3>맞춤 광택 (폴리싱)</h3>
+          <p>도장면 데미지와 스월 마크, 워터스팟을 LED 조명으로 정밀 확인한 뒤 클리어층 손상을 최소화하며 깊은 광도를 끌어올립니다.</p>
+        </article>
+        <article class="service-card" data-cat="polish">
+          <span class="service-tag">광택 · 코팅</span>
+          <h3>세라믹(유리막) 코팅</h3>
+          <p>파이어볼 실라, FX88 등 검증된 코팅제로 오염 방지와 발수력, 관리 편의성을 높여 오랫동안 깔끔한 도장면을 유지합니다.</p>
+        </article>
+        <article class="service-card" data-cat="glass">
+          <span class="service-tag">유리 · PPF</span>
+          <h3>유리 기스 복원 · 유막 제거 · 발수 코팅</h3>
+          <p>와이퍼 스크래치와 지워지지 않는 물자국·유막을 깔끔하게 정리하고 비 오는 날 시야 확보를 돕는 발수 코팅까지 진행합니다.</p>
+        </article>
+        <article class="service-card" data-cat="glass">
+          <span class="service-tag">유리 · PPF</span>
+          <h3>PPF 생활보호 패키지</h3>
+          <p>도어컵·도어엣지·주유구·트렁크 리드 등 일상 스크래치가 잦은 부위를 필름으로 보호해 신차 및 광택 후 컨디션을 지킵니다.</p>
+        </article>
+        <article class="service-card" data-cat="care">
+          <span class="service-tag">차량관리 · 왁스</span>
+          <h3>디테일 차량관리</h3>
+          <p>철분·타르 제거, 틈새 브러싱, 실내 클리닝, 엔진룸 케어까지 외장과 내장을 차분하게 정리하는 디테일 관리입니다.</p>
+        </article>
+        <article class="service-card" data-cat="care">
+          <span class="service-tag">차량관리 · 왁스</span>
+          <h3>고체왁스 시공</h3>
+          <p>차량 컬러와 도장 특성에 맞는 고체왁스로 따뜻하고 묵직한 습식 광택감과 매끄러운 슬릭감을 더합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="works" class="block">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Work Log · Blog</div>
+          <h2 class="section-title">블로그 작업 기록</h2>
+          <p class="section-desc">기리 랩 네이버 블로그에 올라온 실제 시공 사례를 모았습니다.</p>
+        </div>
+        <a class="chip-link" href="https://blog.naver.com/giri_hun" target="_blank" rel="noopener noreferrer">블로그 전체 보기</a>
+      </div>
+
+      <div class="showcase-card">
+        <div class="showcase-main">
+          <img id="showcase-img" src="camry-reflection.jpg" alt="토요타 캠리(1H1) 광택 및 세라믹 코팅 완료 측면 리플렉션" />
+          <div class="showcase-caption" id="showcase-cap">토요타 캠리 (1H1) · 측면 리플렉션</div>
+        </div>
+        <div class="thumb-strip">
+          <button class="thumb-btn active" type="button" data-src="camry-reflection.jpg" data-cap="토요타 캠리 (1H1) · 측면 리플렉션">
+            <img src="camry-reflection.jpg" alt="캠리 측면 리플렉션" />
+          </button>
+          <button class="thumb-btn" type="button" data-src="camry-rear.jpg" data-cap="토요타 캠리 XLE · 후측면 광도 확인">
+            <img src="camry-rear.jpg" alt="캠리 후측면" />
+          </button>
+          <button class="thumb-btn" type="button" data-src="camry-taillight.jpg" data-cap="테일램프 복원 · 클리어한 광택 마감">
+            <img src="camry-taillight.jpg" alt="캠리 테일램프" />
+          </button>
+          <button class="thumb-btn" type="button" data-src="camry-engine.jpg" data-cap="엔진룸 디테일 클리닝 완료">
+            <img src="camry-engine.jpg" alt="캠리 엔진룸" />
+          </button>
+        </div>
+      </div>
+
+      <div class="post-grid" id="post-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="location" class="block">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Location & Booking</div>
+          <h2 class="section-title">매장 안내 및 오시는 길</h2>
+        </div>
+      </div>
+
+      <div class="location-grid">
+        <div class="info-card">
+          <div class="info-row">
+            <span class="info-label">상호</span>
+            <span>기리 랩 / 기리 디테일링 랩 (GIRI Lab)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">주소</span>
+            <span>부산 금정구 중앙대로 1988 1층 (남산동)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">대중교통</span>
+            <span>부산 1호선 남산역 2번 출구 도보 약 5분</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">주차</span>
+            <span>건물 옆 전용 주차장 무료 이용</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">영업시간</span>
+            <span>매일 09:00 ~ 21:00 (1인 사전 예약제)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">예약·문의</span>
+            <span><a href="tel:01072317219" style="font-weight:700;text-decoration:underline;">010-7231-7219</a> / 인스타그램 DM</span>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <iframe src="https://maps.google.com/maps?q=35.261844,129.091990&z=16&output=embed" style="width:100%;height:240px;border:0" title="기리 랩 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="map-actions">
+            <a class="chip-link" href="https://naver.me/FpwCe94I">네이버 지도에서 열기</a>
+            <a class="chip-link" href="https://maps.google.com/?cid=11072926748280358876&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA">구글 지도에서 열기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="channel-links">
+        <a class="chip-link" href="https://blog.naver.com/giri_hun" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+        <a class="chip-link" href="https://www.instagram.com/giri_lab_hun/" target="_blank" rel="noopener noreferrer">인스타그램 @giri_lab_hun</a>
+        <a class="chip-link" href="https://www.threads.com/@giri_lab_hun" target="_blank" rel="noopener noreferrer">스레드</a>
+        <a class="chip-link" href="tel:01072317219">전화 010-7231-7219</a>
+      </div>
+      <div class="footer-note">
+        기리 랩 (GIRI Lab) · 부산 금정구 중앙대로 1988 1층 · 매일 09:00 ~ 21:00 (사전 예약제)<br />
+        © 2026 GIRI Lab. All rights reserved.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const serviceCards = document.querySelectorAll(".service-card");
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const filter = btn.dataset.filter;
+          serviceCards.forEach((card) => {
+            if (filter === "all" || card.dataset.cat === filter) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      const showcaseImg = document.getElementById("showcase-img");
+      const showcaseCap = document.getElementById("showcase-cap");
+      const thumbBtns = document.querySelectorAll(".thumb-btn");
+
+      thumbBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          thumbBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          showcaseImg.src = btn.dataset.src;
+          showcaseCap.textContent = btn.dataset.cap;
+        });
+      });
+
+      /* 블로그 작업 기록 — posts.json(매일 자동 갱신)을 읽어 그리고, 못 읽으면 기본 글 4개를 보여줍니다. */
+      const postGrid = document.getElementById("post-grid");
+
+      const FALLBACK_POSTS = [
+        {
+          car: "토요타 캠리 (1H1)",
+          pubDate: "2026.12.01",
+          title: "그레이 마이카 광택 · 파이어볼 실라 세라믹 코팅",
+          description: "외장 광택 및 세라믹 코팅, 후면 유리 물자국 제거, 테일램프 복원, 엔진룸 클리닝까지 담은 작업기",
+          link: "https://blog.naver.com/giri_hun/224499484175"
+        },
+        {
+          car: "기아 K7",
+          pubDate: "2026.11.25",
+          title: "부산 금정구 K7 광택 작업 기록",
+          description: "도장면 컨디션 점검부터 스월 제거 및 광도 복원 과정을 기록한 작업기",
+          link: "https://blog.naver.com/giri_hun/224491186229"
+        },
+        {
+          car: "기아 모하비",
+          pubDate: "2026.11.23",
+          title: "기아 모하비 광택 · 테일램프 케어",
+          description: "대형 SUV 도장면 전체 광택과 흐려진 테일램프까지 깔끔하게 정리한 시공 기록",
+          link: "https://blog.naver.com/giri_hun/224487626766"
+        },
+        {
+          car: "기아 레이",
+          pubDate: "2026.11.09",
+          title: "기아 레이 광택 작업 기록",
+          description: "경차 도장면 상태에 맞춘 세심한 전처리와 광택 마감 기록",
+          link: "https://blog.naver.com/giri_hun/224469667498"
+        }
+      ];
+
+      function headlineOf(title, car) {
+        let text = String(title || "").trim();
+        if (car && text.indexOf("[" + car + "]") === 0) {
+          text = text.slice(car.length + 2).trim();
+        }
+        const head = text.split(" / ")[0].trim();
+        return head || text;
+      }
+
+      function renderPosts(list) {
+        if (!postGrid) return;
+        postGrid.textContent = "";
+
+        if (!Array.isArray(list) || list.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "post-empty";
+          empty.textContent = "블로그 작업 기록을 불러오지 못했습니다. 위의 ‘블로그 전체 보기’에서 확인하실 수 있습니다.";
+          postGrid.append(empty);
+          return;
+        }
+
+        list.slice(0, 6).forEach((post) => {
+          const card = document.createElement("a");
+          card.className = "post-card";
+          card.href = post.link || "https://blog.naver.com/giri_hun";
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+
+          const body = document.createElement("div");
+
+          const meta = document.createElement("div");
+          meta.className = "post-meta";
+          const car = document.createElement("span");
+          car.className = "post-car";
+          car.textContent = post.car || "작업 기록";
+          const date = document.createElement("span");
+          date.textContent = post.pubDate || "";
+          meta.append(car, date);
+
+          const heading = document.createElement("h3");
+          heading.textContent = headlineOf(post.title, post.car);
+          heading.title = post.title || "";
+
+          const desc = document.createElement("p");
+          desc.textContent = post.description || "";
+
+          body.append(meta, heading, desc);
+
+          const more = document.createElement("span");
+          more.className = "post-link";
+          more.textContent = "블로그에서 전체 보기 →";
+
+          card.append(body, more);
+          postGrid.append(card);
+        });
+      }
+
+      async function loadPosts() {
+        try {
+          const res = await fetch("posts.json", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : data && data.posts;
+          renderPosts(list && list.length ? list : FALLBACK_POSTS);
+        } catch (err) {
+          renderPosts(FALLBACK_POSTS);
+        }
+      }
+
+      loadPosts();
+    })();
+  </script>
+</body>
+</html>
