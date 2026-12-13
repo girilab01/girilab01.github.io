@@ -312,7 +312,11 @@
       color: #f0e4cf;
     }
 
-    @media (max-width: 479px) {
+    .hero-actions .btn {
+      padding: 12px 15px;
+    }
+
+    @media (max-width: 639px), (min-width: 768px) and (max-width: 1075px) {
       .hero-actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -320,7 +324,7 @@
       }
       .hero-actions .btn {
         padding: 11px 8px;
-        font-size: 12.5px;
+        font-size: 13px;
         white-space: nowrap;
         letter-spacing: -0.01em;
       }
