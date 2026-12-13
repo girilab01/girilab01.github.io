@@ -306,6 +306,29 @@
       color: #f7f8fa;
     }
 
+    .btn-accent {
+      background: rgba(201, 168, 117, 0.12);
+      border-color: rgba(201, 168, 117, 0.45);
+      color: #f0e4cf;
+    }
+
+    @media (max-width: 479px) {
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .hero-actions .btn {
+        padding: 11px 8px;
+        font-size: 12.5px;
+        white-space: nowrap;
+        letter-spacing: -0.01em;
+      }
+      .hero-actions .btn-primary {
+        grid-column: 1 / -1;
+      }
+    }
+
     .hero-card {
       background: #181b20;
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -983,6 +1006,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="tel:01072317219">📞 전화 예약 · 010-7231-7219</a>
+          <a class="btn btn-accent" href="sms:01072317219?body=%5B%EA%B8%B0%EB%A6%AC%20%EB%9E%A9%20%EB%AC%B8%EC%9D%98%5D%20%EC%B0%A8%EC%A2%85%20%2F%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B3%B5%20%2F%20%ED%9D%AC%EB%A7%9D%20%EB%82%A0%EC%A7%9C%3A%20">💬 문자 예약·문의</a>
           <a class="btn btn-outline" href="https://naver.me/FpwCe94I">네이버 플레이스 보기</a>
         </div>
       </div>
@@ -1176,7 +1200,7 @@
           </div>
           <div class="info-row">
             <span class="info-label">예약·문의</span>
-            <span><a href="tel:01072317219" style="font-weight:700;text-decoration:underline;">010-7231-7219</a> / 인스타그램 DM</span>
+            <span><a href="tel:01072317219" style="font-weight:700;text-decoration:underline;">010-7231-7219</a> / <a href="sms:01072317219?body=%5B%EA%B8%B0%EB%A6%AC%20%EB%9E%A9%20%EB%AC%B8%EC%9D%98%5D%20%EC%B0%A8%EC%A2%85%20%2F%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B3%B5%20%2F%20%ED%9D%AC%EB%A7%9D%20%EB%82%A0%EC%A7%9C%3A%20" style="font-weight:700;text-decoration:underline;">문자 문의</a> / 인스타그램 DM</span>
           </div>
         </div>
 
@@ -1196,6 +1220,7 @@
         <a class="chip-link" href="https://www.instagram.com/giri_lab_hun/" target="_blank" rel="noopener noreferrer">인스타그램 @giri_lab_hun</a>
         <a class="chip-link" href="https://www.threads.com/@giri_lab_hun" target="_blank" rel="noopener noreferrer">스레드</a>
         <a class="chip-link" href="tel:01072317219">전화 010-7231-7219</a>
+        <a class="chip-link" href="sms:01072317219?body=%5B%EA%B8%B0%EB%A6%AC%20%EB%9E%A9%20%EB%AC%B8%EC%9D%98%5D%20%EC%B0%A8%EC%A2%85%20%2F%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B3%B5%20%2F%20%ED%9D%AC%EB%A7%9D%20%EB%82%A0%EC%A7%9C%3A%20">문자 010-7231-7219</a>
       </div>
       <div class="footer-note">
         기리 랩 (GIRI Lab) · 부산 금정구 중앙대로 1988 1층 · 매일 09:00 ~ 21:00 (사전 예약제)<br />
