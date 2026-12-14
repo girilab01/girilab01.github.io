@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#F6F7F9" />
   <title>기리 랩 · GIRI Lab — 부산 금정구 1인 자동차 디테일링 샵</title>
 
   <meta name="description" content="부산 금정구 남산동, 1인 책임 시공·사전 예약제 자동차 디테일링 샵 기리 랩(GIRI Lab). 광택·세라믹 코팅·유리 복원·PPF·디테일 차량관리. 매일 09:00~21:00, 무료 주차, 남산역 2번 출구 도보 5분." />
-  <meta name="theme-color" content="#111316" />
   <link rel="canonical" href="https://girilab01.github.io/" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="naver-site-verification" content="917b3480217aee8520616181ec16cba1b0d103c9" />
@@ -14,6 +15,7 @@
   <meta name="author" content="기리 랩 (GIRI Lab)" />
   <link rel="icon" href="logo.jpg" />
   <link rel="apple-touch-icon" href="logo.jpg" />
+  <link rel="preload" as="image" href="images/hero-studio.jpg" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="기리 랩 · GIRI Lab" />
@@ -21,12 +23,14 @@
   <meta property="og:title" content="기리 랩 · GIRI Lab — 부산 금정구 1인 자동차 디테일링 샵" />
   <meta property="og:description" content="과정은 생략하지 않고, 도장면 상태에 맞춘 정직한 시공. 광택·세라믹 코팅·유리 복원·PPF·디테일 차량관리." />
   <meta property="og:url" content="https://girilab01.github.io/" />
-  <meta property="og:image" content="https://girilab01.github.io/camry-reflection.jpg" />
-  <meta property="og:image:alt" content="기리 랩 디테일링 시공 사진" />
+  <meta property="og:image" content="https://girilab01.github.io/images/hero-studio.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
+  <meta property="og:image:alt" content="기리 랩 스튜디오에 입고된 기아 셀토스 후측면, 조명이 도장면에 반사된 모습" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="기리 랩 · GIRI Lab — 부산 금정구 1인 자동차 디테일링 샵" />
   <meta name="twitter:description" content="과정은 생략하지 않고, 도장면 상태에 맞춘 정직한 시공. 광택·세라믹 코팅·유리 복원·PPF·디테일 차량관리." />
-  <meta name="twitter:image" content="https://girilab01.github.io/camry-reflection.jpg" />
+  <meta name="twitter:image" content="https://girilab01.github.io/images/hero-studio.jpg" />
 
   <script type="application/ld+json">
   {
@@ -36,7 +40,7 @@
     "alternateName": "기리 디테일링 랩 (GIRI Lab)",
     "currenciesAccepted": "KRW",
     "url": "https://girilab01.github.io/",
-    "image": "https://girilab01.github.io/camry-reflection.jpg",
+    "image": ["https://girilab01.github.io/images/hero-studio.jpg", "https://girilab01.github.io/camry-reflection.jpg"],
     "logo": "https://girilab01.github.io/logo.jpg",
     "telephone": "+82-10-7231-7219",
     "description": "부산 금정구 남산동의 1인 책임 시공·사전 예약제 자동차 디테일링 샵. 광택, 세라믹 코팅, 유리 복원, PPF, 디테일 차량관리.",
@@ -61,1578 +65,2861 @@
     ]
   }
   </script>
-  <style>
-    :root {
-      --bg: #f6f7f8;
-      --surface: #ffffff;
-      --surface-alt: #eef0f3;
-      --text: #141619;
-      --muted: #5c6370;
-      --border: #e1e4e8;
-      --hero-bg: #111316;
-      --hero-text: #f7f8fa;
-      --hero-muted: #a6adb8;
-      --accent: #9a7b4f;
-      --accent-soft: rgba(154, 123, 79, 0.12);
-      --pill-bg: #141619;
-      --pill-text: #ffffff;
-      --shadow: 0 6px 24px rgba(17, 19, 22, 0.06);
-    }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d0f12;
-        --surface: #16191e;
-        --surface-alt: #1f232a;
-        --text: #f2f4f7;
-        --muted: #9aa2b1;
-        --border: #272c35;
-        --hero-bg: #090b0d;
-        --hero-text: #f7f8fa;
-        --hero-muted: #98a0ad;
-        --accent: #c9a875;
-        --accent-soft: rgba(201, 168, 117, 0.15);
-        --pill-bg: #f2f4f7;
-        --pill-text: #111316;
-        --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-      }
-    }
+<style>
+  /* ============================================================
+     GIRI Lab — studio minimal
+     ============================================================ */
+  @property --p {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 52%;
+  }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --ink: #111315;
+    --ink-2: #2a2e33;
+    --body: #3c4249;
+    --muted: #6b7280;
+    --muted-2: #9aa1aa;
+    --line: #e5e7eb;
+    --line-2: #eef0f3;
+    --gold: #b8860b;
+    --gold-soft: rgba(184, 134, 11, 0.1);
+    --r-xl: 26px;
+    --r-lg: 20px;
+    --r-md: 14px;
+    --r-sm: 10px;
+    --wrap: 1120px;
+    --pad: clamp(18px, 4.6vw, 40px);
+    --ease: cubic-bezier(0.22, 0.7, 0.24, 1);
+  }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-    body {
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-      padding-bottom: calc(36px + env(safe-area-inset-bottom));
-    }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+  }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+  body {
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
+  img {
+    display: block;
+    max-width: 100%;
+    border: 0;
+  }
 
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-    /* Top Nav */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(17, 19, 22, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f7f8fa;
-    }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
 
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      height: 54px;
-    }
+  ul,
+  ol {
+    list-style: none;
+  }
 
-    .brand-mini {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+  section {
+    scroll-margin-top: 70px;
+  }
 
-    .brand-mini img {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      flex-shrink: 0;
-    }
+  .wrap {
+    width: 100%;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
 
-    .brand-mini-title {
-      font-family: "Barlow Condensed", "Pretendard", sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      font-size: 16px;
-      white-space: nowrap;
-    }
+  .mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 13px;
-      color: #c2c8d1;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+  /* ---------- scroll progress ---------- */
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--gold);
+    z-index: 90;
+    transition: width 0.1s linear;
+  }
 
-    .nav-links::-webkit-scrollbar {
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.84);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    backdrop-filter: saturate(1.6) blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-in {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 58px;
+    min-width: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .brand-txt {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-txt b {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .brand-txt span {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--muted-2);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5a6169;
+    white-space: nowrap;
+    transition: color 0.18s, background 0.18s;
+  }
+
+  @media (max-width: 519px) {
+    .brand-txt {
       display: none;
     }
-
     .nav-links a {
-      white-space: nowrap;
-      padding: 4px 2px;
+      padding: 8px 8px;
+      font-size: 12px;
     }
-
-    .nav-links a:hover {
-      color: #ffffff;
+    .nav-in {
+      gap: 8px;
     }
+  }
 
-    @media (max-width: 480px) {
-      .brand-mini-title {
-        font-size: 15px;
-      }
-      .nav-links {
-        gap: 10px;
-        font-size: 12.5px;
-      }
-    }
+  .nav-links a:hover {
+    color: var(--ink);
+    background: var(--line-2);
+  }
 
-    /* Event banner */
-    .event-banner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 4px 10px;
-      width: 100%;
-      padding: 10px 18px;
-      background: linear-gradient(90deg, #8f7146 0%, #c9a875 42%, #ddc69d 58%, #9a7b4f 100%);
-      color: #15171b;
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.45;
-      letter-spacing: -0.01em;
-      text-align: center;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.18);
-    }
+  .nav-cta {
+    flex: 0 0 auto;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
 
-    .event-banner .eb-spark {
-      font-size: 14px;
-      line-height: 1;
-      margin-right: 2px;
-    }
-
-    .event-banner .eb-title {
-      min-width: 0;
-    }
-
-    .event-banner .eb-divider {
-      color: rgba(21, 23, 27, 0.45);
-    }
-
-    .event-banner .eb-cta {
-      text-decoration: underline;
-      text-decoration-thickness: 1.5px;
-      text-underline-offset: 3px;
-      white-space: nowrap;
-    }
-
-    .event-banner:hover .eb-cta,
-    .event-banner:focus-visible .eb-cta {
-      text-decoration-thickness: 2.5px;
-    }
-
-    .event-banner:focus-visible {
-      outline: 2px solid #15171b;
-      outline-offset: -3px;
-    }
-
-    @media (max-width: 640px) {
-      .event-banner {
-        font-size: 12.5px;
-        padding: 9px 14px;
-        gap: 2px 6px;
-      }
-      .event-banner .eb-divider {
-        display: none;
-      }
-      .event-banner .eb-cta {
-        flex-basis: 100%;
-      }
-    }
-
-    /* Hero */
-    .hero {
-      background: var(--hero-bg);
-      color: var(--hero-text);
-      padding: 36px 0 42px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    @media (min-width: 768px) {
-      .hero {
-        padding: 52px 0 56px;
-      }
-      .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 36px;
-      }
-    }
-
-    .hero-badge {
+  @media (min-width: 760px) {
+    .nav-cta {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 12px;
-      color: #d6dbe3;
-      margin-bottom: 16px;
     }
-
-    .hero-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #c9a875;
-    }
-
-    .hero h1 {
-      font-size: clamp(26px, 5vw, 38px);
-      line-height: 1.28;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-    }
-
-    .hero-sub {
-      font-size: 15px;
-      color: var(--hero-muted);
-      margin-bottom: 24px;
-      max-width: 52ch;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: #ffffff;
-      color: #111316;
-    }
-
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.2);
-      color: #f7f8fa;
-    }
-
-    .btn-accent {
-      background: rgba(201, 168, 117, 0.12);
-      border-color: rgba(201, 168, 117, 0.45);
-      color: #f0e4cf;
-    }
-
-    .hero-actions .btn {
-      padding: 12px 15px;
-    }
-
-    @media (max-width: 639px), (min-width: 768px) and (max-width: 1075px) {
-      .hero-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-      .hero-actions .btn {
-        padding: 11px 8px;
-        font-size: 13px;
-        white-space: nowrap;
-        letter-spacing: -0.01em;
-      }
-      .hero-actions .btn-primary {
-        grid-column: 1 / -1;
-      }
-    }
-
-    .hero-card {
-      background: #181b20;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-    }
-
-    .hero-logo-wrap {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #0e1012;
-    }
-
-    .hero-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .hero-meta-row {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 12px;
-    }
-
-    .hero-meta-row strong {
-      display: block;
-      font-size: 14px;
-      color: #ffffff;
-      margin-bottom: 2px;
-    }
-
-    .hero-meta-row span {
-      color: var(--hero-muted);
-    }
-
-    /* Sections */
-    section.block {
-      padding: 36px 0 8px;
-      scroll-margin-top: 64px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .eyebrow {
-      font-family: "Barlow Condensed", "Pretendard", sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .section-title {
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .section-desc {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* Philosophy Card */
-    .story-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    @media (min-width: 768px) {
-      .story-card {
-        grid-template-columns: 1.2fr 0.8fr;
-        padding: 26px;
-        align-items: center;
-      }
-    }
-
-    .story-text p {
-      font-size: 14.5px;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
-    .story-text p:last-child {
-      margin-bottom: 0;
-    }
-
-    .story-points {
-      display: grid;
-      gap: 10px;
-    }
-
-    .point-item {
-      background: var(--surface-alt);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .point-item strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 2px;
-    }
-
-    .point-item span {
+    .nav-links a {
       font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Services Tabs & Cards */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 14px;
-      scrollbar-width: none;
-    }
-
-    .tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      flex-shrink: 0;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--pill-bg);
-      color: var(--pill-text);
-      border-color: transparent;
-    }
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 640px) {
-      .service-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      min-width: 0;
-    }
-
-    .service-tag {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-    }
-
-    .service-card h3 {
-      font-size: 16.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .service-card p {
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    /* Gallery Showcase */
-    .showcase-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .showcase-main {
-      position: relative;
-      background: #111316;
-      aspect-ratio: 16 / 10;
-      max-height: 400px;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .showcase-main img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .showcase-caption {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      background: rgba(17, 19, 22, 0.78);
-      color: #ffffff;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 12.5px;
-      backdrop-filter: blur(6px);
-    }
-
-    .thumb-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 12px;
-      background: var(--surface-alt);
-    }
-
-    .thumb-btn {
-      border: 2px solid transparent;
-      border-radius: 8px;
-      overflow: hidden;
-      padding: 0;
-      background: none;
-      cursor: pointer;
-      aspect-ratio: 1 / 1;
-    }
-
-    .thumb-btn.active {
-      border-color: var(--accent);
-    }
-
-    .thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .car-tabs {
-      display: flex;
-      gap: 8px;
-      padding: 12px 12px 0;
-      background: var(--surface);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .car-tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .car-tab {
-      flex-shrink: 0;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .car-tab.active {
-      background: var(--pill-bg);
-      color: var(--pill-text);
-      border-color: transparent;
-    }
-
-    /* Blog Posts List */
-    .post-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 720px) {
-      .post-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .post-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    .post-card.has-thumb {
-      padding: 0;
-      gap: 0;
-    }
-
-    .post-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .post-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .post-body {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 16px;
-      flex: 1;
-    }
-
-    .post-card.has-thumb .post-link {
-      margin: 0;
-      padding: 0 16px 16px;
-    }
-
-    .post-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .post-car {
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .post-card h3 {
-      font-size: 15.5px;
-      font-weight: 700;
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .post-empty {
-      grid-column: 1 / -1;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      font-size: 13.5px;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .post-card p {
-      font-size: 13px;
-      color: var(--muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .post-link {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 2px;
-    }
-
-    /* Reviews */
-    .review-score {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      box-shadow: var(--shadow);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .review-score .stars {
-      color: var(--accent);
-      letter-spacing: 1px;
-      font-size: 13px;
-    }
-
-    .review-score .score-num {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .review-score .score-count {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .review-keywords {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .review-keyword {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    .review-keyword span {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .review-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 720px) {
-      .review-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .review-card {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      min-width: 0;
-    }
-
-    .review-card .stars {
-      color: var(--accent);
-      font-size: 12.5px;
-      letter-spacing: 1px;
-    }
-
-    .review-text {
-      font-size: 13.5px;
-      color: var(--text);
-      line-height: 1.65;
-      white-space: pre-line;
-      display: -webkit-box;
-      -webkit-line-clamp: 6;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .review-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding-top: 9px;
-      margin-top: 2px;
-    }
-
-    .review-author {
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .review-more {
-      display: flex;
-      justify-content: center;
-      margin-top: 14px;
-    }
-
-    /* Location & Map */
-    .location-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 768px) {
-      .location-grid {
-        grid-template-columns: 0.95fr 1.05fr;
-      }
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .info-row {
-      display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 10px;
-      font-size: 14px;
-      align-items: start;
-    }
-
-    .info-label {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 13px;
-    }
-
-    .map-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .map-actions {
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-top: 1px solid var(--border);
-      background: var(--surface-alt);
-    }
-
-    .chip-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       padding: 8px 12px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 600;
     }
+  }
 
-    /* Footer */
-    .footer {
-      margin-top: 36px;
-      padding: 24px 0 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+  /* ---------- shared type ---------- */
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
 
-    @media (min-width: 640px) {
-      .footer {
-        flex-direction: row;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-      }
-      .channel-links {
-        flex: 0 0 auto;
-      }
-      .footer-note {
-        margin-left: auto;
-      }
-    }
+  .h1 {
+    font-size: clamp(35px, 7.4vw, 68px);
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    margin-top: 14px;
+  }
 
-    .channel-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+  .h2 {
+    font-size: clamp(26px, 4.6vw, 44px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin-top: 10px;
+  }
 
-    .channel-links .chip-link {
-      padding: 8px 10px;
-    }
+  .lede {
+    font-size: clamp(14.5px, 1.5vw, 16px);
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 56ch;
+  }
 
-    .footer-note {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
+  .dots {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    vertical-align: middle;
+  }
 
-    @media (min-width: 640px) {
-      .footer-note {
-        text-align: right;
-      }
-    }
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    border: 1px solid transparent;
+    transition: transform 0.14s var(--ease), background 0.2s, border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
 
-    .hidden {
-      display: none !important;
+  .btn:active {
+    transform: scale(0.975);
+  }
+
+  .btn--ink {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .btn--ink:hover {
+    background: #000;
+  }
+
+  .btn--ghost {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .btn--ghost:hover {
+    border-color: #c9ced5;
+    background: #fff;
+  }
+
+  .btn--light {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  .btn--line {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+
+  .btn--line:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: clamp(22px, 4vw, 44px) 0 0;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+  }
+
+  .event {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    border: 1px solid rgba(184, 134, 11, 0.22);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7a5a06;
+    line-height: 1.4;
+  }
+
+  .event em {
+    font-style: normal;
+    color: #7a5a06;
+    opacity: 0.72;
+    font-weight: 600;
+  }
+
+  .hero-copy {
+    max-width: 820px;
+  }
+
+  .hero-lede {
+    margin-top: 16px;
+  }
+
+  .hero-lede strong {
+    font-weight: 700;
+    color: var(--ink-2);
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-meta li {
+    min-width: 0;
+  }
+
+  .hero-meta b {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-meta span {
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: var(--muted-2);
+  }
+
+  .hero-shot {
+    position: relative;
+    margin-top: clamp(22px, 3.6vw, 34px);
+    height: clamp(320px, 54vh, 540px);
+    overflow: hidden;
+    background: #e9ebee;
+  }
+
+  @media (min-width: 900px) {
+    .hero-shot {
+      border-radius: var(--r-xl) var(--r-xl) 0 0;
+      max-width: calc(var(--wrap) + 0px);
+      margin-left: auto;
+      margin-right: auto;
     }
-  </style>
+  }
+
+  .hero-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+
+  .hero-shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(17, 19, 21, 0.1) 0%, rgba(17, 19, 21, 0) 32%, rgba(17, 19, 21, 0.52) 100%);
+    pointer-events: none;
+  }
+
+  .shot-tag {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
+
+  .shot-tag i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  .shot-plate {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px 18px;
+    color: #fff;
+  }
+
+  .shot-plate b {
+    display: block;
+    font-size: clamp(15px, 2.2vw, 20px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .shot-plate span {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .shot-plate .mono {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.66);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 22px 0 0;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.3em;
+    color: var(--muted-2);
+  }
+
+  .scroll-cue i {
+    display: block;
+    width: 1px;
+    height: 26px;
+    background: linear-gradient(180deg, #c7ccd3, rgba(199, 204, 211, 0));
+    animation: cue 2.2s var(--ease) infinite;
+    transform-origin: top;
+  }
+
+  @keyframes cue {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+      opacity: 0.5;
+    }
+    50% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  /* ---------- section chrome ---------- */
+  .sec {
+    padding: clamp(56px, 9vw, 104px) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .sec--ink {
+    background: var(--ink);
+    color: #f2f4f6;
+    border-top: 0;
+  }
+
+  .sec-head {
+    display: grid;
+    gap: 12px;
+    margin-bottom: clamp(26px, 4vw, 44px);
+  }
+
+  .sec-num {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--muted-2);
+  }
+
+  .sec-num b {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .sec--ink .sec-num {
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .sec--ink .sec-num b {
+    color: #fff;
+  }
+
+  .sec-num i {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+    min-width: 24px;
+  }
+
+  .sec--ink .sec-num i {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .sec--ink .eyebrow {
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .sec--ink .lede {
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  @media (min-width: 920px) {
+    .sec-head {
+      grid-template-columns: 1.1fr 0.9fr;
+      column-gap: clamp(28px, 5vw, 64px);
+      align-items: end;
+    }
+    .sec-num {
+      grid-column: 1 / -1;
+    }
+    .sec-head .lede {
+      padding-bottom: 5px;
+    }
+  }
+
+  /* ---------- compare ---------- */
+  .cmp-shell {
+    display: grid;
+    gap: 16px;
+  }
+
+  .cmp {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    max-height: min(68vh, 560px);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: #e4e7ea;
+    --p: 52%;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: ew-resize;
+    transition: --p 0.5s var(--ease);
+    isolation: isolate;
+  }
+
+  .cmp.dragging {
+    transition: none;
+  }
+
+  .cmp img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .cmp-after img {
+    filter: contrast(1.08) saturate(1.06) brightness(1.015);
+  }
+
+  .cmp-before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--p)) 0 0);
+    z-index: 1;
+  }
+
+  /* unpolished paint simulation: haze, faint hologram ring, fine grain, sparse scratches */
+  .swirl {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400' fill='none' stroke-linecap='round'%3E%3Cg stroke='%23ffffff' opacity='0.75'%3E%3Cpath d='M30 40q26 8 52 3' stroke-width='1.4'/%3E%3Cpath d='M300 24q30-6 58 1' stroke-width='1.2'/%3E%3Cpath d='M470 120q24 10 48 4' stroke-width='1.5'/%3E%3Cpath d='M90 150q28-7 54-2' stroke-width='1.2'/%3E%3Cpath d='M210 250q26 9 50 2' stroke-width='1.4'/%3E%3Cpath d='M420 262q30-5 56 3' stroke-width='1.2'/%3E%3Cpath d='M540 330q22 7 44 2' stroke-width='1.3'/%3E%3Cpath d='M150 352q26-6 48-1' stroke-width='1.1'/%3E%3Cpath d='M60 300q20 8 40 3' stroke-width='1.3'/%3E%3C/g%3E%3Cg stroke='%23263440' opacity='0.34'%3E%3Cpath d='M240 80q24 7 46 2' stroke-width='1.2'/%3E%3Cpath d='M380 190q26-6 50 1' stroke-width='1.1'/%3E%3Cpath d='M520 60q20 9 42 3' stroke-width='1.2'/%3E%3Cpath d='M120 220q22-8 46-2' stroke-width='1.1'/%3E%3Cpath d='M330 342q26 6 50 2' stroke-width='1.1'/%3E%3Cpath d='M478 222q22 8 44 2' stroke-width='1.1'/%3E%3Cpath d='M40 242q24-6 46-1' stroke-width='1.1'/%3E%3Cpath d='M560 160q20 8 38 2' stroke-width='1.1'/%3E%3Cpath d='M180 120q26-7 52-1' stroke-width='1'/%3E%3Cpath d='M400 40q24 8 46 2' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(120% 92% at 52% 58%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.14) 49%, rgba(255, 255, 255, 0) 58%),
+      radial-gradient(70% 46% at 74% 74%, rgba(28, 36, 46, 0.09), rgba(28, 36, 46, 0) 70%);
+    background-size: 100% 100%, 100% 100%, 100% 100%;
+  }
+
+  .swirl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+    mix-blend-mode: overlay;
+    opacity: 0.38;
+  }
+
+  .cmp-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--p);
+    width: 2px;
+    margin-left: -1px;
+    background: rgba(255, 255, 255, 0.92);
+    z-index: 3;
+    box-shadow: 0 0 0 1px rgba(17, 19, 21, 0.08);
+  }
+
+  .cmp-knob {
+    position: absolute;
+    top: 50%;
+    left: var(--p);
+    transform: translate(-50%, -50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    z-index: 4;
+    box-shadow: 0 8px 24px rgba(17, 19, 21, 0.22);
+    cursor: ew-resize;
+    transition: transform 0.16s var(--ease);
+  }
+
+  .cmp-knob:active {
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+
+  .cmp-knob:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  .cmp-knob svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .cmp-tag {
+    position: absolute;
+    top: 14px;
+    z-index: 3;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  .cmp-tag--b {
+    left: 14px;
+    background: rgba(17, 19, 21, 0.6);
+    color: #fff;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .cmp-tag--a {
+    right: 14px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+  }
+
+  .cmp-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .seg {
+    display: inline-flex;
+    gap: 3px;
+    padding: 4px;
+    border-radius: 999px;
+    background: #edeff2;
+    border: 1px solid var(--line);
+  }
+
+  .seg button {
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #5a6169;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .seg button[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .hint {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    color: var(--muted-2);
+  }
+
+  .cmp-notes {
+    display: grid;
+    gap: 1px;
+    margin-top: 22px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+
+  @media (min-width: 760px) {
+    .cmp-notes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .cmp-note {
+    background: #fff;
+    padding: 16px 18px;
+    min-width: 0;
+  }
+
+  .cmp-note b {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .cmp-note span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .fineprint {
+    margin-top: 14px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--muted-2);
+  }
+
+  /* ---------- layer diagram ---------- */
+  .layers {
+    display: grid;
+    gap: clamp(24px, 4vw, 52px);
+    align-items: center;
+  }
+
+  @media (min-width: 940px) {
+    .layers {
+      grid-template-columns: 1.02fr 0.98fr;
+    }
+  }
+
+  .diagram {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  .diagram .lay {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .diagram .lay rect,
+  .diagram .lay polygon,
+  .diagram .lay path {
+    transition: fill 0.32s var(--ease), stroke 0.32s var(--ease);
+  }
+
+  .diagram .lay:focus-visible .hit {
+    stroke: var(--gold);
+    stroke-width: 2;
+  }
+
+  .diagram .tnum {
+    fill: rgba(255, 255, 255, 0.34);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .diagram .tname {
+    fill: #f2f4f6;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .diagram .tsub {
+    fill: rgba(255, 255, 255, 0.5);
+    font-size: 10.5px;
+  }
+
+  .diagram .tb-right {
+    fill: rgba(255, 255, 255, 0.4);
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .diagram .tb-right.on {
+    fill: var(--gold);
+    font-weight: 600;
+  }
+
+  .diagram .tick {
+    stroke: rgba(255, 255, 255, 0.16);
+    stroke-width: 1;
+    transition: stroke 0.3s;
+  }
+
+  .diagram .tick.on {
+    stroke: var(--gold);
+  }
+
+  .layer-panel {
+    min-width: 0;
+  }
+
+  .lp-index {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+
+  .lp-name {
+    margin-top: 10px;
+    font-size: clamp(24px, 3.4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+
+  .lp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .lp-thick {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+
+  .lp-role {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .lp-body {
+    margin-top: 18px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 46ch;
+  }
+
+  .lp-note {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-left: 2px solid var(--gold);
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .lp-note b {
+    color: var(--gold);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+
+  .layer-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 22px;
+  }
+
+  .layer-tabs button {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.66);
+    transition: 0.2s;
+  }
+
+  .layer-tabs button[aria-pressed="true"] {
+    background: #fff;
+    color: var(--ink);
+    border-color: #fff;
+  }
+
+  .fade-swap {
+    animation: swap 0.36s var(--ease);
+  }
+
+  @keyframes swap {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ---------- programs ---------- */
+  .programs {
+    display: grid;
+    gap: 12px;
+  }
+
+  @media (min-width: 620px) {
+    .programs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .programs {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .pcard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 20px 20px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+  }
+
+  .pcard:hover {
+    transform: translateY(-3px);
+    border-color: #d8dce2;
+    box-shadow: 0 20px 44px rgba(17, 19, 21, 0.07);
+  }
+
+  .pnum {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+  }
+
+  .pcard h3 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .pcard p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .ptags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 2px;
+  }
+
+  .ptags span {
+    font-size: 10.5px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--line-2);
+    color: #5f666e;
+    font-weight: 600;
+  }
+
+  .pfoot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted-2);
+  }
+
+  .pfoot a {
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .pfoot a:hover {
+    color: var(--gold);
+  }
+
+  /* ---------- work rail ---------- */
+  .sub-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin: clamp(38px, 6vw, 64px) 0 14px;
+  }
+
+  .sub-head h3 {
+    font-size: clamp(17px, 2.4vw, 21px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .sub-head .mono {
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    color: var(--muted-2);
+    margin-right: auto;
+  }
+
+  .sub-head a {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    border-bottom: 1px solid #cfd4da;
+    padding-bottom: 1px;
+  }
+
+  .sub-head a:hover {
+    border-color: var(--ink);
+  }
+
+  .worklog {
+    display: grid;
+    gap: 18px;
+    align-items: start;
+  }
+
+  @media (min-width: 880px) {
+    .worklog {
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: clamp(22px, 3.4vw, 40px);
+      align-items: stretch;
+    }
+    .wl-photo {
+      height: 100%;
+    }
+    .wl-photo img {
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+  }
+
+  .wl-photo {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: var(--line-2);
+  }
+
+  .wl-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .wl-photo figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 34px 16px 14px;
+    color: #fff;
+    background: linear-gradient(180deg, rgba(17, 19, 21, 0), rgba(17, 19, 21, 0.72));
+  }
+
+  .wl-photo b {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .wl-photo span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .wl-list {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+
+  .wl-list li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wl-list a {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 16px;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 8px 14px 2px;
+    border-radius: 8px;
+    transition: background 0.2s, padding 0.2s;
+  }
+
+  .wl-list a:hover {
+    background: #fff;
+    padding-left: 10px;
+  }
+
+  .wl-n {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted-2);
+  }
+
+  .wl-main {
+    min-width: 0;
+  }
+
+  .wl-top {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .wl-top b {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .wl-d {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted-2);
+    white-space: nowrap;
+  }
+
+  .wl-t {
+    display: block;
+    margin-top: 3px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    color: var(--ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .wl-ar {
+    font-size: 13px;
+    color: var(--muted-2);
+    transition: transform 0.2s, color 0.2s;
+  }
+
+  .wl-list a:hover .wl-ar {
+    transform: translate(2px, -2px);
+    color: var(--ink);
+  }
+
+  /* ---------- reviews ---------- */
+  .rev-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+
+  .score {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .score b {
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .stars {
+    color: var(--gold);
+    letter-spacing: 1px;
+    font-size: 12px;
+  }
+
+  .kw {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .kw span {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: #7a5a06;
+  }
+
+  .kw span i {
+    font-style: normal;
+    opacity: 0.6;
+    margin-left: 4px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+  }
+
+  .rev-grid {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  @media (min-width: 720px) {
+    .rev-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .rcard {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 18px 18px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+  }
+
+  .rcard p {
+    font-size: 13px;
+    line-height: 1.72;
+    color: var(--body);
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .rmeta {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-2);
+    font-size: 11.5px;
+    color: var(--muted-2);
+  }
+
+  .rmeta b {
+    color: var(--ink-2);
+    font-weight: 700;
+  }
+
+  /* ---------- quote ---------- */
+  .sec--quote {
+    background: linear-gradient(180deg, #f6f7f9 0%, #eef0f3 100%);
+  }
+
+  .quote-grid {
+    display: grid;
+    gap: 14px;
+  }
+
+  @media (min-width: 960px) {
+    .quote-grid {
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: start;
+      gap: 20px;
+    }
+  }
+
+  .qform {
+    display: grid;
+    gap: 22px;
+    padding: clamp(18px, 2.6vw, 28px);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+  }
+
+  .step {
+    display: grid;
+    gap: 10px;
+  }
+
+  .step-head {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+  }
+
+  .step-head .mono {
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+  }
+
+  .step-head h3 {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .step-head em {
+    font-style: normal;
+    font-size: 11px;
+    color: var(--muted-2);
+    margin-left: auto;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .chip {
+    padding: 10px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4b525a;
+    transition: 0.18s var(--ease);
+  }
+
+  .chip:hover {
+    border-color: #c9ced5;
+  }
+
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .chip:active {
+    transform: scale(0.97);
+  }
+
+  .qprev {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(18px, 2.6vw, 26px);
+    background: var(--ink);
+    color: #f2f4f6;
+    border-radius: var(--r-xl);
+  }
+
+  @media (min-width: 960px) {
+    .qprev {
+      position: sticky;
+      top: 76px;
+    }
+  }
+
+  .qprev-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .qprev-head .mono {
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .sending {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .sending i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #58c08a;
+    display: inline-block;
+  }
+
+  .qtext {
+    margin: 0;
+    padding: 16px;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.85;
+    color: #eef0f2;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 118px;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  .qactions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .qactions .btn {
+    flex: 1 1 140px;
+    padding: 13px 16px;
+    font-size: 13.5px;
+  }
+
+  .qnote {
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .qalt {
+    display: grid;
+    gap: 6px;
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .qalt a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  /* ---------- footer ---------- */
+  .foot {
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    padding: clamp(32px, 5vw, 52px) 0 calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .foot-in {
+    display: grid;
+    gap: 22px;
+  }
+
+  @media (min-width: 880px) {
+    .foot-in {
+      grid-template-columns: 1fr 1.1fr;
+      align-items: start;
+      column-gap: 40px;
+    }
+    .foot-links {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .foot-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .foot-brand img {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    object-fit: cover;
+  }
+
+  .foot-brand b {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .foot-brand span {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .foot-info {
+    display: grid;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+
+  .foot-info div {
+    display: grid;
+    grid-template-columns: 66px 1fr;
+    gap: 8px;
+  }
+
+  .foot-info dt {
+    color: var(--muted-2);
+  }
+
+  .foot-info dd {
+    color: var(--ink-2);
+  }
+
+  .foot-info a {
+    font-weight: 700;
+    border-bottom: 1px solid #d4d8dd;
+  }
+
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .foot-links a {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #4b525a;
+    padding: 7px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+
+  .foot-links a:hover {
+    border-color: #c9ced5;
+    color: var(--ink);
+  }
+
+  .foot-note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    font-size: 10.5px;
+    color: var(--muted-2);
+  }
+
+  .foot-note .mono {
+    letter-spacing: 0.14em;
+    font-size: 9.5px;
+  }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 18px);
+    z-index: 95;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(17, 19, 21, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s var(--ease), transform 0.24s var(--ease);
+  }
+
+  .toast.on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .scroll-cue i,
+    .fade-swap {
+      animation: none;
+    }
+    .cmp {
+      transition: none;
+    }
+  }
+</style>
 </head>
+
 <body>
+<div class="progress" id="progress"></div>
 
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand-mini">
-        <img src="logo.jpg" alt="GIRI Lab 로고" />
-        <span class="brand-mini-title">GIRI LAB</span>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="기리 랩 홈">
+      <img src="images/logo.jpg" alt="기리 랩 로고" />
+      <span class="brand-txt">
+        <b>GIRI LAB</b>
+        <span>DETAILING</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="페이지 메뉴">
+      <a href="#compare">시공 비교</a>
+      <a href="#layers">도장면</a>
+      <a href="#programs">프로그램</a>
+      <a href="#works">작업·후기</a>
+      <a href="#quote">견적</a>
+    </nav>
+    <a class="nav-cta" href="#quote">문자 견적</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 01 HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="eyebrow">GIRI LAB · BUSAN GEUMJEONG</p>
+        <a class="event" href="#quote">
+          <span class="dots" aria-hidden="true"></span>
+          <span>12월 한정 · 광택 + 세라믹 코팅 동시 시공 이벤트</span>
+          <em>혜택 문자 문의 →</em>
+        </a>
       </div>
-      <nav class="nav-links" aria-label="섹션 이동">
-        <a href="#about">소개</a>
-        <a href="#services">주요 시공</a>
-        <a href="#works">작업 기록</a>
-        <a href="#reviews">후기</a>
-        <a href="#location">오시는 길</a>
-      </nav>
-    </div>
-  </header>
 
-  <a class="event-banner" href="sms:01072317219?body=%5B%EA%B8%B0%EB%A6%AC%20%EB%9E%A9%2012%EC%9B%94%20%EC%9D%B4%EB%B2%A4%ED%8A%B8%20%EB%AC%B8%EC%9D%98%5D%20%EC%B0%A8%EC%A2%85%20%2F%20%ED%9D%AC%EB%A7%9D%20%EB%82%A0%EC%A7%9C%3A%20" aria-label="12월 한정 · 광택 &amp; 세라믹 코팅 동시 시공 이벤트 — 상세 혜택 문자로 문의하기">
-    <span class="eb-title"><span class="eb-spark" aria-hidden="true">✨</span> 12월 한정 · 광택 &amp; 세라믹 코팅 동시 시공 이벤트 진행 중 (~12/31)</span>
-    <span class="eb-divider" aria-hidden="true">·</span>
-    <span class="eb-cta">상세 혜택 전화/문자 문의</span>
-  </a>
-
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-badge">
-          <span class="hero-dot"></span>
-          <span>부산 금정구 남산동 · 1인 책임 시공 · 사전 예약제</span>
-        </div>
-        <h1>과정은 생략하지 않고,<br />도장면 상태에 맞춘 정직한 시공</h1>
-        <p class="hero-sub">
-          한 번에 여러 대를 빠르게 처리하기보다, 입고된 차량 한 대 한 대에 충분한 시간을 들여 작업하는 부산 금정구 1인 자동차 디테일링 샵 <strong>기리 랩(GIRI Lab)</strong>입니다.
+      <div class="hero-copy">
+        <h1 class="h1" id="hero-title">1인 책임 시공,<br />타협 없는 마감</h1>
+        <p class="lede hero-lede">
+          부산 금정구 중앙대로, 사전 예약제로 운영하는 1인 자동차 디테일링 샵
+          <strong>기리 랩</strong>입니다. 상담한 작업자가 전처리부터 광택, 코팅 마감까지 직접 맡습니다.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="tel:01072317219">📞 전화 예약 · 010-7231-7219</a>
-          <a class="btn btn-accent" href="sms:01072317219?body=%5B%EA%B8%B0%EB%A6%AC%20%EB%9E%A9%20%EB%AC%B8%EC%9D%98%5D%20%EC%B0%A8%EC%A2%85%20%2F%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B3%B5%20%2F%20%ED%9D%AC%EB%A7%9D%20%EB%82%A0%EC%A7%9C%3A%20">💬 문자 예약·문의</a>
-          <a class="btn btn-outline" href="https://naver.me/FpwCe94I">네이버 플레이스 보기</a>
+        <div class="hero-cta">
+          <a class="btn btn--ink" href="#quote">문자로 견적 받기</a>
+          <a class="btn btn--ghost" href="tel:01072317219">전화 010-7231-7219</a>
+        </div>
+        <ul class="hero-meta">
+          <li>
+            <b>09:00 – 21:00</b>
+            <span>매일 · 사전 예약제</span>
+          </li>
+          <li>
+            <b>1인 책임 시공</b>
+            <span>상담부터 마감까지</span>
+          </li>
+          <li>
+            <b>전용 주차장</b>
+            <span>건물 옆 무료</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero-shot">
+      <img src="images/hero-studio.jpg" alt="기리 랩 스튜디오에 입고된 기아 셀토스 후측면, 조명이 도장면에 반사된 모습" />
+      <span class="shot-tag"><i aria-hidden="true"></i>RECENT WORK · 실사진</span>
+      <div class="shot-plate">
+        <div>
+          <b>기아 셀토스 (SWP)</b>
+          <span>광택 · 세라믹 코팅 완료 · 매장 앞 촬영</span>
+        </div>
+        <div class="mono">GIRI LAB / STUDIO<br />BUSAN · 2026</div>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#compare" aria-label="아래로 스크롤">
+      SCROLL
+      <i aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <!-- ============ 02 COMPARE ============ -->
+  <section class="sec" id="compare" aria-labelledby="cmp-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>02</b><span>SAME CAR. SAME LIGHTS.</span><i aria-hidden="true"></i></div>
+        <div>
+          <p class="eyebrow">BEFORE / AFTER</p>
+          <h2 class="h2" id="cmp-title">같은 차, 같은 조명.<br />다른 도장면.</h2>
+        </div>
+        <p class="lede">
+          LED 조명 아래에서만 보이던 스월마크와 미세 스크래치. 정리가 끝난 도장면은 그 조명을
+          그대로 반사합니다. 가운데 손잡이를 좌우로 움직여 확인해 보세요.
+        </p>
+      </div>
+
+      <div class="cmp-shell reveal">
+        <div class="cmp" id="cmp" role="presentation">
+          <div class="cmp-after">
+            <img src="images/hood-after.jpg" alt="광택 시공 후 보닛 도장면에 스튜디오 조명이 선명하게 반사된 모습" />
+          </div>
+          <div class="cmp-before">
+            <img src="images/hood-before.jpg" alt="광택 시공 전 스월마크와 미세 스크래치가 있는 보닛 도장면" aria-hidden="true" />
+          </div>
+          <span class="cmp-tag cmp-tag--b">BEFORE · 스월</span>
+          <span class="cmp-tag cmp-tag--a">AFTER · 글로스</span>
+          <div class="cmp-divider" aria-hidden="true"></div>
+          <button
+            class="cmp-knob"
+            id="cmpKnob"
+            type="button"
+            role="slider"
+            aria-label="시공 전후 비교 손잡이"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="52"
+            aria-valuetext="52퍼센트 시공 전"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 7 5 12l4 5M15 7l4 5-4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="cmp-bar">
+          <div class="seg" role="group" aria-label="비교 모드">
+            <button type="button" data-p="96" aria-pressed="false">시공 전</button>
+            <button type="button" data-p="52" aria-pressed="true">비교</button>
+            <button type="button" data-p="4" aria-pressed="false">시공 후</button>
+          </div>
+          <span class="hint">← DRAG →</span>
         </div>
       </div>
 
-      <div class="hero-card">
-        <div class="hero-logo-wrap">
-          <img src="logo.jpg" alt="기리 랩 공식 심볼 로고" />
+      <div class="cmp-notes reveal">
+        <div class="cmp-note">
+          <b>스월마크 · 미세 스크래치</b>
+          <span>세차와 잘못된 닦기로 생기는 잔기스. 조명 아래에서만 보이는 정도까지 확인합니다.</span>
         </div>
+        <div class="cmp-note">
+          <b>리플렉션 정리</b>
+          <span>반사가 흐려지지 않도록 클리어코트 표면을 단계별로 고르게 정리합니다.</span>
+        </div>
+        <div class="cmp-note">
+          <b>코팅 마감</b>
+          <span>정리된 표면 위에 세라믹 코팅을 얹어 오염과 물때, 발수를 잡습니다.</span>
+        </div>
+      </div>
+
+      <p class="fineprint reveal">
+        실제 기리 랩 매장에서 촬영한 광택 작업 전후 비교 사진입니다. 차량별 전체 작업 과정은 블로그 작업기에 남겨 둡니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 03 LAYERS ============ -->
+  <section class="sec sec--ink" id="layers" aria-labelledby="layers-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>03</b><span>INSIDE YOUR CLEAR COAT.</span><i aria-hidden="true"></i></div>
         <div>
-          <div style="font-weight:700;font-size:17px;">기리 랩 · 기리 디테일링 랩</div>
-          <div style="font-size:13px;color:var(--hero-muted);margin-top:2px;">부산 금정구 중앙대로 1988 1층</div>
+          <p class="eyebrow">PAINT CROSS SECTION</p>
+          <h2 class="h2" id="layers-title">겉으로 보이는<br />1μm까지.</h2>
         </div>
-        <div class="hero-meta-row">
-          <div>
-            <strong>1인 전담</strong>
-            <span>처음부터 출고까지</span>
+        <p class="lede">
+          광택은 도장면을 덮는 투명층, 클리어코트를 다루는 일입니다. 층을 눌러 어디까지 손대고
+          어디를 지키는지 확인해 보세요.
+        </p>
+      </div>
+
+      <div class="layers">
+        <svg class="diagram" viewBox="0 0 440 336" role="group" aria-label="도장면 단면도 — 층을 선택하면 설명이 바뀝니다">
+          <defs>
+            <linearGradient id="gClear" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="38%" stop-color="#e8ecf1" stop-opacity="0.86" />
+              <stop offset="100%" stop-color="#c9d0d8" stop-opacity="0.74" />
+            </linearGradient>
+            <linearGradient id="gClearSide" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#b3bac3" />
+              <stop offset="100%" stop-color="#9aa2ac" />
+            </linearGradient>
+            <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3b4756" />
+              <stop offset="100%" stop-color="#2b3542" />
+            </linearGradient>
+            <linearGradient id="gPrimer" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4c5159" />
+              <stop offset="100%" stop-color="#3a3f46" />
+            </linearGradient>
+            <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5d636b" />
+              <stop offset="100%" stop-color="#474c53" />
+            </linearGradient>
+            <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+              <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(255,255,255,0.14)" stroke-width="1" />
+            </pattern>
+          </defs>
+
+          <!-- depth faces -->
+          <polygon points="290,70 324,50 324,136 290,156" fill="url(#gClearSide)" opacity="0.55" />
+          <polygon points="290,156 324,136 324,186 290,206" fill="#20262e" />
+          <polygon points="290,206 324,186 324,224 290,244" fill="#2c3138" />
+          <polygon points="290,244 324,224 324,290 290,310" fill="#3a3f45" />
+          <polygon points="30,70 64,50 324,50 290,70" fill="#ffffff" opacity="0.5" />
+
+          <!-- layer 01 clear coat -->
+          <g class="lay on" data-i="0" tabindex="0" role="button" aria-pressed="true" aria-label="클리어코트 45~55 마이크로미터">
+            <rect class="hit" x="30" y="70" width="260" height="86" fill="url(#gClear)" stroke="transparent" stroke-width="2" />
+            <rect x="30" y="70" width="260" height="86" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1" opacity="0.5" />
+            <text class="tnum" x="46" y="88" fill="rgba(17,19,21,0.45)">01</text>
+            <text class="tname" x="46" y="112" fill="#111315">클리어코트</text>
+            <text class="tsub" x="46" y="131" fill="rgba(17,19,21,0.62)">투명 보호층 · 광택이 사는 곳</text>
+          </g>
+
+          <!-- layer 02 base coat -->
+          <g class="lay" data-i="1" tabindex="0" role="button" aria-pressed="false" aria-label="베이스코트 15~25 마이크로미터">
+            <rect class="hit" x="30" y="156" width="260" height="50" fill="url(#gBase)" stroke="transparent" stroke-width="2" />
+            <rect x="30" y="156" width="260" height="50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+            <text class="tnum" x="46" y="172">02</text>
+            <text class="tname" x="46" y="192" font-size="14">베이스코트</text>
+            <text class="tsub" x="150" y="192">색 · 펄 · 메탈릭</text>
+          </g>
+
+          <!-- layer 03 primer -->
+          <g class="lay" data-i="2" tabindex="0" role="button" aria-pressed="false" aria-label="프라이머 방청과 밀착">
+            <rect class="hit" x="30" y="206" width="260" height="38" fill="url(#gPrimer)" stroke="transparent" stroke-width="2" />
+            <rect x="30" y="206" width="260" height="38" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            <text class="tnum" x="46" y="221">03</text>
+            <text class="tname" x="46" y="236" font-size="13.5">프라이머</text>
+            <text class="tsub" x="150" y="236">방청 · 밀착</text>
+          </g>
+
+          <!-- layer 04 steel -->
+          <g class="lay" data-i="3" tabindex="0" role="button" aria-pressed="false" aria-label="스틸 패널 차체 강판">
+            <rect class="hit" x="30" y="244" width="260" height="66" fill="url(#gSteel)" stroke="transparent" stroke-width="2" />
+            <rect x="30" y="244" width="260" height="66" fill="url(#hatch)" />
+            <rect x="30" y="244" width="260" height="66" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            <text class="tnum" x="46" y="262">04</text>
+            <text class="tname" x="46" y="284" font-size="13.5">스틸 패널</text>
+            <text class="tsub" x="150" y="284">차체 강판</text>
+          </g>
+
+          <!-- right side scale -->
+          <g aria-hidden="true">
+            <line class="tick on" x1="332" y1="113" x2="344" y2="113" />
+            <text class="tb-right on" id="tb0" x="348" y="117">45–55μm</text>
+            <line class="tick" x1="332" y1="181" x2="344" y2="181" />
+            <text class="tb-right" id="tb1" x="348" y="185">15–25μm</text>
+            <line class="tick" x1="332" y1="225" x2="344" y2="225" />
+            <text class="tb-right" id="tb2" x="348" y="229">방청층</text>
+            <line class="tick" x1="332" y1="277" x2="344" y2="277" />
+            <text class="tb-right" id="tb3" x="348" y="281">강판</text>
+          </g>
+        </svg>
+
+        <div class="layer-panel">
+          <div class="lp-index mono" id="lpIndex">01 / 04 · CLEAR COAT</div>
+          <h3 class="lp-name" id="lpName">클리어코트</h3>
+          <div class="lp-meta">
+            <span class="lp-thick" id="lpThick">45 – 55 μm</span>
+            <span class="lp-role" id="lpRole">투명 보호층 · 광택이 사는 곳</span>
           </div>
-          <div>
-            <strong>무료 주차</strong>
-            <span>건물 옆 전용 공간</span>
+          <p class="lp-body" id="lpBody">
+            자외선과 산성비, 세차 기스로부터 색을 지키는 가장 바깥층입니다. 폴리싱은 이 층의 손상만
+            최소한으로 정리해 광을 되찾고, 세라믹 코팅은 이 층 위에 막을 한 겹 얹어 수명을 늘립니다.
+          </p>
+          <div class="lp-note" id="lpNote">
+            <b>GIRI LAB</b><span id="lpNoteText">연마는 클리어코트를 최대한 남기는 방향으로 합니다. 필요한 만큼만, 단계를 나눠서.</span>
           </div>
-          <div>
-            <strong>09:00–21:00</strong>
-            <span>사전 예약제 운영</span>
+          <div class="layer-tabs" role="group" aria-label="층 선택">
+            <button type="button" data-i="0" aria-pressed="true">클리어코트</button>
+            <button type="button" data-i="1" aria-pressed="false">베이스코트</button>
+            <button type="button" data-i="2" aria-pressed="false">프라이머</button>
+            <button type="button" data-i="3" aria-pressed="false">스틸 패널</button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <main class="container">
-    <section id="about" class="block">
-      <div class="section-head">
+  <!-- ============ 04 PROGRAMS / WORK / REVIEWS ============ -->
+  <section class="sec" id="programs" aria-labelledby="prog-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>04</b><span>PROGRAMS &amp; WORK LOG.</span><i aria-hidden="true"></i></div>
         <div>
-          <div class="eyebrow">About GIRI Lab</div>
-          <h2 class="section-title">셀프 세차에서 시작해 4년의 외장 관리까지</h2>
+          <p class="eyebrow">SERVICE</p>
+          <h2 class="h2" id="prog-title">시공 프로그램</h2>
         </div>
+        <p class="lede">
+          차량 상태와 운행 환경을 먼저 확인하고, 필요한 공정만 상담 후 진행합니다.
+          모든 시공은 예약제로 한 대씩 진행합니다.
+        </p>
       </div>
 
-      <div class="story-card">
-        <div class="story-text">
-          <p>
-            셀프 세차와 디테일링이 좋아서 시작해 4년간 수입차 외장 관리를 담당해 오며 쌓은 경험을 바탕으로 기리 랩을 운영하고 있습니다.
-          </p>
-          <p>
-            차량마다 도장면 두께, 스월(세차 기스) 깊이, 워터스팟 상태가 모두 다릅니다. 정해진 틀에 맞추기보다 입고 직후 LED 조명으로 도장면을 먼저 꼼꼼히 확인한 뒤, 차량 상태에 맞는 공정과 약제를 선택해 작업합니다.
-          </p>
-        </div>
-        <div class="story-points">
-          <div class="point-item">
-            <strong>입고부터 출고까지 1인 책임 시공</strong>
-            <span>상담한 작업자가 직접 전처리·광택·코팅을 진행합니다.</span>
+      <div class="programs reveal">
+        <article class="pcard">
+          <span class="pnum">01</span>
+          <h3>광택 (폴리싱)</h3>
+          <p>도장면 데미지와 스월, 워터스팟을 조명 아래에서 확인한 뒤 클리어코트 손상을 최소로 하며 광을 올립니다.</p>
+          <div class="ptags"><span>차량별 공정</span><span>단계별 연마</span></div>
+          <div class="pfoot">
+            <span>금액은 문자 안내</span>
+            <a href="#quote">견적 →</a>
           </div>
-          <div class="point-item">
-            <strong>작업 과정 투명 공개</strong>
-            <span>블로그에 입고 상태, 공정, 완료 리플렉션과 엔진룸까지 기록합니다.</span>
+        </article>
+
+        <article class="pcard">
+          <span class="pnum">02</span>
+          <h3>세라믹 코팅</h3>
+          <p>정리된 도장면 위에 세라믹 코팅을 얹어 오염 방지와 발수, 관리 편의를 더합니다. 차량 상태에 맞춰 코팅제를 고릅니다.</p>
+          <div class="ptags"><span>유리막</span><span>발수 · 오염 방지</span></div>
+          <div class="pfoot">
+            <span>금액은 문자 안내</span>
+            <a href="#quote">견적 →</a>
           </div>
-          <div class="point-item">
-            <strong>남산역 도보 5분 · 건물 옆 무료 주차</strong>
-            <span>중앙대로변 위치로 접근성이 좋고 주차가 편합니다.</span>
+        </article>
+
+        <article class="pcard">
+          <span class="pnum">03</span>
+          <h3>유리 복원 · 발수</h3>
+          <p>와이퍼 스크래치와 지워지지 않는 물자국·유막을 정리하고, 비 오는 날 시야를 돕는 발수 코팅까지 진행합니다.</p>
+          <div class="ptags"><span>유리 기스</span><span>유막 제거</span></div>
+          <div class="pfoot">
+            <span>금액은 문자 안내</span>
+            <a href="#quote">견적 →</a>
           </div>
-        </div>
-      </div>
-    </section>
+        </article>
 
-    <section id="services" class="block">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Services</div>
-          <h2 class="section-title">주요 시공 안내</h2>
-          <p class="section-desc">차량 상태와 운행 환경에 맞춰 상담 후 진행합니다.</p>
-        </div>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="시공 카테고리">
-        <button class="tab-btn active" data-filter="all" type="button">전체</button>
-        <button class="tab-btn" data-filter="polish" type="button">광택 · 코팅</button>
-        <button class="tab-btn" data-filter="glass" type="button">유리 · PPF</button>
-        <button class="tab-btn" data-filter="care" type="button">차량관리 · 왁스</button>
-      </div>
-
-      <div class="service-grid">
-        <article class="service-card" data-cat="polish">
-          <span class="service-tag">광택 · 코팅</span>
-          <h3>맞춤 광택 (폴리싱)</h3>
-          <p>도장면 데미지와 스월 마크, 워터스팟을 LED 조명으로 정밀 확인한 뒤 클리어층 손상을 최소화하며 깊은 광도를 끌어올립니다.</p>
-        </article>
-        <article class="service-card" data-cat="polish">
-          <span class="service-tag">광택 · 코팅</span>
-          <h3>세라믹(유리막) 코팅</h3>
-          <p>파이어볼 실라, FX88 등 검증된 코팅제로 오염 방지와 발수력, 관리 편의성을 높여 오랫동안 깔끔한 도장면을 유지합니다.</p>
-        </article>
-        <article class="service-card" data-cat="glass">
-          <span class="service-tag">유리 · PPF</span>
-          <h3>유리 기스 복원 · 유막 제거 · 발수 코팅</h3>
-          <p>와이퍼 스크래치와 지워지지 않는 물자국·유막을 깔끔하게 정리하고 비 오는 날 시야 확보를 돕는 발수 코팅까지 진행합니다.</p>
-        </article>
-        <article class="service-card" data-cat="glass">
-          <span class="service-tag">유리 · PPF</span>
-          <h3>PPF 생활보호 패키지</h3>
-          <p>도어컵·도어엣지·주유구·트렁크 리드 등 일상 스크래치가 잦은 부위를 필름으로 보호해 신차 및 광택 후 컨디션을 지킵니다.</p>
-        </article>
-        <article class="service-card" data-cat="care">
-          <span class="service-tag">차량관리 · 왁스</span>
+        <article class="pcard">
+          <span class="pnum">04</span>
           <h3>디테일 차량관리</h3>
-          <p>철분·타르 제거, 틈새 브러싱, 실내 클리닝, 엔진룸 케어까지 외장과 내장을 차분하게 정리하는 디테일 관리입니다.</p>
+          <p>철분·타르 제거, 틈새 브러싱, 실내 클리닝, 엔진룸 케어까지 외장과 내장을 차분하게 정리합니다.</p>
+          <div class="ptags"><span>내외장 클리닝</span><span>엔진룸</span></div>
+          <div class="pfoot">
+            <span>금액은 문자 안내</span>
+            <a href="#quote">견적 →</a>
+          </div>
         </article>
-        <article class="service-card" data-cat="care">
-          <span class="service-tag">차량관리 · 왁스</span>
-          <h3>고체왁스 시공</h3>
-          <p>차량 컬러와 도장 특성에 맞는 고체왁스로 따뜻하고 묵직한 습식 광택감과 매끄러운 슬릭감을 더합니다.</p>
+      </div>
+
+      <div class="sub-head reveal">
+        <h3>최근 작업 기록</h3>
+        <span class="mono">WORK LOG · BLOG</span>
+        <a href="https://blog.naver.com/giri_hun" target="_blank" rel="noopener noreferrer">블로그 전체 보기 →</a>
+      </div>
+
+      <div class="worklog reveal" id="works">
+        <figure class="wl-photo">
+          <img src="images/storefront.jpg" alt="기리 랩 매장 앞 모습, 도장면 시공 안내가 붙은 입구와 입고된 차량" loading="lazy" />
+          <figcaption>
+            <b>부산 금정구 중앙대로 1988</b>
+            <span>1인 책임 시공 · 사전 예약제 · 건물 옆 전용 주차</span>
+          </figcaption>
+        </figure>
+
+        <ol class="wl-list" id="wlList">
+          <li>
+            <a href="https://blog.naver.com/giri_hun/224505591269" target="_blank" rel="noopener noreferrer">
+              <span class="wl-n">01</span>
+              <span class="wl-main">
+                <span class="wl-top"><b>기아 셀토스</b><span class="wl-d">2026.12.06</span></span>
+                <span class="wl-t">스노우 화이트 펄(SWP) 광택과 세라믹 코팅</span>
+              </span>
+              <span class="wl-ar" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blog.naver.com/giri_hun/224499484175" target="_blank" rel="noopener noreferrer">
+              <span class="wl-n">02</span>
+              <span class="wl-main">
+                <span class="wl-top"><b>토요타 캠리</b><span class="wl-d">2026.12.01</span></span>
+                <span class="wl-t">그레이 마이카(1H1), 그레이가 특별해지는 광택</span>
+              </span>
+              <span class="wl-ar" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blog.naver.com/giri_hun/224491186229" target="_blank" rel="noopener noreferrer">
+              <span class="wl-n">03</span>
+              <span class="wl-main">
+                <span class="wl-top"><b>기아 K7</b><span class="wl-d">2026.11.25</span></span>
+                <span class="wl-t">오로라 블랙펄(ABP), 깊고 선명한 블랙 광택</span>
+              </span>
+              <span class="wl-ar" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blog.naver.com/giri_hun/224487626766" target="_blank" rel="noopener noreferrer">
+              <span class="wl-n">04</span>
+              <span class="wl-main">
+                <span class="wl-top"><b>기아 모하비</b><span class="wl-d">2026.11.23</span></span>
+                <span class="wl-t">블랙펄(ABP), 묵직한 존재감을 되살리는 광택</span>
+              </span>
+              <span class="wl-ar" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blog.naver.com/giri_hun/224469667498" target="_blank" rel="noopener noreferrer">
+              <span class="wl-n">05</span>
+              <span class="wl-main">
+                <span class="wl-top"><b>기아 레이</b><span class="wl-d">2026.11.09</span></span>
+                <span class="wl-t">아스트로 그레이(M7G), 컬러의 깊이를 살리는 디테일링</span>
+              </span>
+              <span class="wl-ar" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blog.naver.com/giri_hun/224461573032" target="_blank" rel="noopener noreferrer">
+              <span class="wl-n">06</span>
+              <span class="wl-main">
+                <span class="wl-top"><b>수입 세단</b><span class="wl-d">2026.11.02</span></span>
+                <span class="wl-t">측면유리 기스 복원, 눈에 띄지 않게</span>
+              </span>
+              <span class="wl-ar" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+
+      <div class="sub-head reveal">
+        <h3>고객 후기</h3>
+        <span class="mono">NAVER PLACE · VISITOR REVIEW</span>
+        <a href="https://m.place.naver.com/place/2092099689/review/visitor" target="_blank" rel="noopener noreferrer">리뷰 전체 보기 →</a>
+      </div>
+
+      <div class="rev-top reveal">
+        <span class="score" id="revScore"><span class="stars" aria-hidden="true">★★★★★</span><b>5.0</b> 방문자 리뷰 13개</span>
+        <span class="hint" id="revDate">2026.12.09 확인</span>
+      </div>
+
+      <div class="kw reveal" id="revKw">
+        <span>친절해요<i>11</i></span>
+        <span>꼼꼼하게 점검해줘요<i>10</i></span>
+        <span>설명이 자세해요<i>10</i></span>
+        <span>시설이 깔끔해요<i>9</i></span>
+        <span>가격이 합리적이에요<i>7</i></span>
+      </div>
+
+      <div class="rev-grid reveal" id="revGrid">
+        <article class="rcard">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <p>차량 구매후 처음으로 차량 광택과 코팅 시공을 받았는데 전체적으로 매우 만족스럽습니다. 작업 전부터 친절하게 설명해 주셨고, 시공 과정도 꼼꼼하게 신경 써주시는 모습이 인상적이었습니다. 시공 후 차량 색상이 한층 선명해지고 광택도 살아나 새 차를 받은 듯한 기분이 들었습니다.</p>
+          <div class="rmeta"><b>태 산</b><span>2026.11.04</span></div>
+        </article>
+        <article class="rcard">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <p>그냥 묻지도말고 맡기세요 결과물보면 왜 그런지 아실겁니다ㅋㅋㅋ 금액 , 응대 등등 부족한거 전혀없고 완전 100% 만족입니다</p>
+          <div class="rmeta"><b>텐시3675</b><span>2026.11.08</span></div>
+        </article>
+        <article class="rcard">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <p>유리 기스로 복원 차 방문했습니다. 합리적인 가격에 어디인지 잘 모를정도로 복원 잘되었고 세차까지 깔끔하게 해주셔서 대만족입니다:)</p>
+          <div class="rmeta"><b>tly****</b><span>2026.11.13</span></div>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="works" class="block">
-      <div class="section-head">
+  <!-- ============ 05 QUOTE ============ -->
+  <section class="sec sec--quote" id="quote" aria-labelledby="quote-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-num"><b>05</b><span>GET A PRICE BY TEXT.</span><i aria-hidden="true"></i></div>
         <div>
-          <div class="eyebrow">Work Log · Blog</div>
-          <h2 class="section-title">블로그 작업 기록</h2>
-          <p class="section-desc">기리 랩 네이버 블로그에 올라온 실제 시공 사례를 모았습니다.</p>
+          <p class="eyebrow">TEXT QUOTE</p>
+          <h2 class="h2" id="quote-title">문자로 견적 받기</h2>
         </div>
-        <a class="chip-link" href="https://blog.naver.com/giri_hun" target="_blank" rel="noopener noreferrer">블로그 전체 보기</a>
+        <p class="lede">
+          차종과 원하는 시공을 고르면 문의 문구가 만들어집니다. 그대로 보내주시면 차량 상태와
+          일정을 확인해 문자로 안내드립니다.
+        </p>
       </div>
 
-      <div class="showcase-card">
-        <div class="car-tabs" role="tablist" aria-label="차종별 갤러리">
-          <button class="car-tab active" type="button" role="tab" aria-selected="true" data-series="camry">토요타 캠리 (1H1)</button>
-          <button class="car-tab" type="button" role="tab" aria-selected="false" data-series="seltos">기아 셀토스 (SWP)</button>
-        </div>
-        <div class="showcase-main">
-          <img id="showcase-img" src="camry-reflection.jpg" alt="토요타 캠리(1H1) 광택 및 세라믹 코팅 완료 측면 리플렉션" />
-          <div class="showcase-caption" id="showcase-cap">토요타 캠리 (1H1) · 측면 리플렉션</div>
-        </div>
-        <div class="thumb-strip" id="thumb-strip"></div>
-      </div>
-
-      <div class="post-grid" id="post-grid" aria-live="polite"></div>
-    </section>
-
-    <section id="reviews" class="block">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Reviews · Naver Place</div>
-          <h2 class="section-title">고객 후기</h2>
-          <p class="section-desc">네이버 플레이스에 남겨주신 실제 방문자 리뷰입니다.</p>
-        </div>
-        <div class="review-score" id="review-score" aria-live="polite">
-          <span class="stars">★★★★★</span>
-          <span class="score-num">5.0</span>
-          <span class="score-count">방문자 리뷰 13개</span>
-        </div>
-      </div>
-
-      <div class="review-keywords" id="review-keywords"></div>
-      <div class="review-grid" id="review-grid" aria-live="polite"></div>
-      <div class="review-more">
-        <a class="chip-link" href="https://m.place.naver.com/place/2092099689/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스에서 리뷰 전체 보기 →</a>
-      </div>
-    </section>
-
-    <section id="location" class="block">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">Location & Booking</div>
-          <h2 class="section-title">매장 안내 및 오시는 길</h2>
-        </div>
-      </div>
-
-      <div class="location-grid">
-        <div class="info-card">
-          <div class="info-row">
-            <span class="info-label">상호</span>
-            <span>기리 랩 / 기리 디테일링 랩 (GIRI Lab)</span>
+      <div class="quote-grid reveal">
+        <div class="qform" id="qform">
+          <div class="step">
+            <div class="step-head">
+              <span class="mono">STEP 01</span>
+              <h3>차종</h3>
+              <em>하나 선택</em>
+            </div>
+            <div class="chips" id="carChips" role="group" aria-label="차종 선택">
+              <button class="chip" type="button" data-val="세단" aria-pressed="true">세단</button>
+              <button class="chip" type="button" data-val="SUV" aria-pressed="false">SUV</button>
+              <button class="chip" type="button" data-val="수입·전기차" aria-pressed="false">수입·전기차</button>
+            </div>
           </div>
-          <div class="info-row">
-            <span class="info-label">주소</span>
-            <span>부산 금정구 중앙대로 1988 1층 (남산동)</span>
+
+          <div class="step">
+            <div class="step-head">
+              <span class="mono">STEP 02</span>
+              <h3>희망 시공</h3>
+              <em>여러 개 선택</em>
+            </div>
+            <div class="chips" id="svcChips" role="group" aria-label="희망 시공 선택">
+              <button class="chip" type="button" data-val="광택" aria-pressed="true">광택</button>
+              <button class="chip" type="button" data-val="세라믹 코팅" aria-pressed="false">세라믹 코팅</button>
+              <button class="chip" type="button" data-val="유리 복원·발수" aria-pressed="false">유리 복원·발수</button>
+              <button class="chip" type="button" data-val="PPF" aria-pressed="false">PPF</button>
+              <button class="chip" type="button" data-val="디테일 차량관리" aria-pressed="false">디테일 차량관리</button>
+              <button class="chip" type="button" data-val="고체왁스" aria-pressed="false">고체왁스</button>
+            </div>
           </div>
-          <div class="info-row">
-            <span class="info-label">대중교통</span>
-            <span>부산 1호선 남산역 2번 출구 도보 약 5분</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">주차</span>
-            <span>건물 옆 전용 주차장 무료 이용</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">영업시간</span>
-            <span>매일 09:00 ~ 21:00 (1인 사전 예약제)</span>
-          </div>
-          <div class="info-row">
-            <span class="info-label">예약·문의</span>
-            <span><a href="tel:01072317219" style="font-weight:700;text-decoration:underline;">010-7231-7219</a> / <a href="sms:01072317219?body=%5B%EA%B8%B0%EB%A6%AC%20%EB%9E%A9%20%EB%AC%B8%EC%9D%98%5D%20%EC%B0%A8%EC%A2%85%20%2F%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B3%B5%20%2F%20%ED%9D%AC%EB%A7%9D%20%EB%82%A0%EC%A7%9C%3A%20" style="font-weight:700;text-decoration:underline;">문자 문의</a> / 인스타그램 DM</span>
+
+          <div class="step">
+            <div class="step-head">
+              <span class="mono">STEP 03</span>
+              <h3>희망 시기</h3>
+              <em>하나 선택</em>
+            </div>
+            <div class="chips" id="timeChips" role="group" aria-label="희망 시기 선택">
+              <button class="chip" type="button" data-val="이번 주" aria-pressed="false">이번 주</button>
+              <button class="chip" type="button" data-val="2주 이내" aria-pressed="false">2주 이내</button>
+              <button class="chip" type="button" data-val="다음 달" aria-pressed="false">다음 달</button>
+              <button class="chip" type="button" data-val="상담 후 결정" aria-pressed="true">상담 후 결정</button>
+            </div>
           </div>
         </div>
 
-        <div class="map-card">
-          <iframe src="https://maps.google.com/maps?q=35.261844,129.091990&z=16&output=embed" style="width:100%;height:240px;border:0" title="기리 랩 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <div class="map-actions">
-            <a class="chip-link" href="https://naver.me/FpwCe94I">네이버 지도에서 열기</a>
-            <a class="chip-link" href="https://maps.google.com/?cid=11072926748280358876&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA">구글 지도에서 열기</a>
+        <div class="qprev">
+          <div class="qprev-head">
+            <span class="mono">MESSAGE PREVIEW</span>
+            <span class="sending"><i aria-hidden="true"></i>TO 010-7231-7219</span>
+          </div>
+
+          <pre class="qtext" id="qtext">[기리 랩 문의]
+차종: 세단
+희망 시공: 광택
+희망 시기: 상담 후 결정</pre>
+
+          <div class="qactions">
+            <a class="btn btn--light" id="smsBtn" href="sms:01072317219">문자 앱으로 보내기</a>
+            <button class="btn btn--line" type="button" id="copyBtn">문구 복사</button>
+          </div>
+
+          <p class="qnote">
+            금액은 차량 상태와 시공 범위에 따라 달라 공개하지 않고, 문자로 안내드립니다.
+          </p>
+
+          <div class="qalt">
+            <span>전화 <a href="tel:01072317219">010-7231-7219</a> · <a href="tel:050713287219">050-71328-7219</a></span>
+            <span>매일 09:00 – 21:00 · 부산 금정구 중앙대로 1988 1층</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer class="footer">
-      <div class="channel-links">
-        <a class="chip-link" href="https://blog.naver.com/giri_hun" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
-        <a class="chip-link" href="https://www.instagram.com/giri_lab_hun/" target="_blank" rel="noopener noreferrer">인스타그램 @giri_lab_hun</a>
-        <a class="chip-link" href="https://www.threads.com/@giri_lab_hun" target="_blank" rel="noopener noreferrer">스레드</a>
-        <a class="chip-link" href="tel:01072317219">전화 010-7231-7219</a>
-        <a class="chip-link" href="sms:01072317219?body=%5B%EA%B8%B0%EB%A6%AC%20%EB%9E%A9%20%EB%AC%B8%EC%9D%98%5D%20%EC%B0%A8%EC%A2%85%20%2F%20%ED%9D%AC%EB%A7%9D%20%EC%8B%9C%EA%B3%B5%20%2F%20%ED%9D%AC%EB%A7%9D%20%EB%82%A0%EC%A7%9C%3A%20">문자 문의</a>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="images/logo.jpg" alt="기리 랩 로고" />
+      <div>
+        <b>기리 랩 · GIRI Lab</b>
+        <span>부산 금정구 중앙대로 1988 1층 (남산동) · 남산역 2번 출구 도보 5분</span>
       </div>
-      <div class="footer-note">
-        기리 랩 (GIRI Lab) · 부산 금정구 중앙대로 1988 1층 · 매일 09:00 ~ 21:00 (사전 예약제)<br />
-        © 2026 GIRI Lab. All rights reserved.
-      </div>
-    </footer>
-  </main>
+    </div>
 
-  <script>
-    (function () {
-      const tabBtns = document.querySelectorAll(".tab-btn");
-      const serviceCards = document.querySelectorAll(".service-card");
+    <dl class="foot-info">
+      <div><dt>영업시간</dt><dd>매일 09:00 – 21:00 (1인 책임 시공 · 사전 예약제)</dd></div>
+      <div><dt>예약·문의</dt><dd><a href="tel:01072317219">010-7231-7219</a> · <a href="tel:050713287219">050-71328-7219</a></dd></div>
+      <div><dt>주차</dt><dd>건물 옆 전용 주차장 무료</dd></div>
+    </dl>
 
-      tabBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          tabBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          const filter = btn.dataset.filter;
-          serviceCards.forEach((card) => {
-            if (filter === "all" || card.dataset.cat === filter) {
-              card.classList.remove("hidden");
-            } else {
-              card.classList.add("hidden");
-            }
-          });
-        });
-      });
+    <div class="foot-links">
+      <a href="https://blog.naver.com/giri_hun" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+      <a href="https://www.instagram.com/giri_lab_hun/" target="_blank" rel="noopener noreferrer">인스타그램</a>
+      <a href="https://www.threads.com/@giri_lab_hun" target="_blank" rel="noopener noreferrer">스레드</a>
+      <a href="https://naver.me/FpwCe94I" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+      <a href="https://maps.google.com/?cid=11072926748280358876" target="_blank" rel="noopener noreferrer">구글 지도</a>
+      <a href="sms:01072317219">문자 문의</a>
+    </div>
 
-      /* 작업 갤러리 — 차종 탭으로 전환 */
-      const showcaseImg = document.getElementById("showcase-img");
-      const showcaseCap = document.getElementById("showcase-cap");
-      const thumbStrip = document.getElementById("thumb-strip");
-      const carTabs = document.querySelectorAll(".car-tab");
+    <div class="foot-note">
+      <span>© 2026 GIRI Lab. All rights reserved.</span>
+      <span class="mono">GIRI LAB · BUSAN GEUMJEONG</span>
+    </div>
+  </div>
+</footer>
 
-      const GALLERY = {
-        camry: {
-          name: "토요타 캠리 (1H1)",
-          shots: [
-            { src: "camry-reflection.jpg", cap: "토요타 캠리 (1H1) · 측면 리플렉션", alt: "캠리 측면 리플렉션" },
-            { src: "camry-rear.jpg", cap: "토요타 캠리 XLE · 후측면 광도 확인", alt: "캠리 후측면" },
-            { src: "camry-taillight.jpg", cap: "테일램프 복원 · 클리어한 광택 마감", alt: "캠리 테일램프" },
-            { src: "camry-engine.jpg", cap: "엔진룸 디테일 클리닝 완료", alt: "캠리 엔진룸" }
-          ]
-        },
-        seltos: {
-          name: "기아 셀토스 (SWP)",
-          shots: [
-            { src: "images/seltos-1.jpg", cap: "기아 셀토스 (SWP) · 매장 입고 전", alt: "셀토스 매장 입고 전 전경" },
-            { src: "images/seltos-2.jpg", cap: "본넷 리플렉션 · 광택 마감 확인", alt: "셀토스 본넷 리플렉션" },
-            { src: "images/seltos-3.jpg", cap: "후측면 · 도장면 광도", alt: "셀토스 후측면" },
-            { src: "images/seltos-4.jpg", cap: "테일램프 · 클리어한 마감 디테일", alt: "셀토스 테일램프" }
-          ]
-        }
-      };
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-      function renderGallery(key) {
-        const series = GALLERY[key] || GALLERY.camry;
-        if (!thumbStrip || !showcaseImg || !showcaseCap) return;
+<script>
+(function () {
+  "use strict";
 
-        thumbStrip.textContent = "";
-        series.shots.forEach((shot, index) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "thumb-btn" + (index === 0 ? " active" : "");
-          btn.setAttribute("aria-label", shot.cap);
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-          const img = document.createElement("img");
-          img.src = shot.src;
-          img.alt = shot.alt;
-          img.loading = "lazy";
-          btn.append(img);
-
-          btn.addEventListener("click", () => {
-            thumbStrip.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            showcaseImg.src = shot.src;
-            showcaseImg.alt = shot.alt;
-            showcaseCap.textContent = shot.cap;
-          });
-
-          thumbStrip.append(btn);
-        });
-
-        showcaseImg.src = series.shots[0].src;
-        showcaseImg.alt = series.shots[0].alt;
-        showcaseCap.textContent = series.shots[0].cap;
-      }
-
-      carTabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          carTabs.forEach((t) => {
-            t.classList.remove("active");
-            t.setAttribute("aria-selected", "false");
-          });
-          tab.classList.add("active");
-          tab.setAttribute("aria-selected", "true");
-          renderGallery(tab.dataset.series);
-        });
-      });
-
-      renderGallery("camry");
-
-      /* 블로그 작업 기록 — posts.json(매일 자동 갱신)을 읽어 그리고, 못 읽으면 기본 글 4개를 보여줍니다. */
-      const postGrid = document.getElementById("post-grid");
-
-      const FALLBACK_POSTS = [
-        {
-          car: "토요타 캠리 (1H1)",
-          pubDate: "2026.12.01",
-          title: "그레이 마이카 광택 · 파이어볼 실라 세라믹 코팅",
-          description: "외장 광택 및 세라믹 코팅, 후면 유리 물자국 제거, 테일램프 복원, 엔진룸 클리닝까지 담은 작업기",
-          link: "https://blog.naver.com/giri_hun/224499484175"
-        },
-        {
-          car: "기아 K7",
-          pubDate: "2026.11.25",
-          title: "부산 금정구 K7 광택 작업 기록",
-          description: "도장면 컨디션 점검부터 스월 제거 및 광도 복원 과정을 기록한 작업기",
-          link: "https://blog.naver.com/giri_hun/224491186229"
-        },
-        {
-          car: "기아 모하비",
-          pubDate: "2026.11.23",
-          title: "기아 모하비 광택 · 테일램프 케어",
-          description: "대형 SUV 도장면 전체 광택과 흐려진 테일램프까지 깔끔하게 정리한 시공 기록",
-          link: "https://blog.naver.com/giri_hun/224487626766"
-        },
-        {
-          car: "기아 레이",
-          pubDate: "2026.11.09",
-          title: "기아 레이 광택 작업 기록",
-          description: "경차 도장면 상태에 맞춘 세심한 전처리와 광택 마감 기록",
-          link: "https://blog.naver.com/giri_hun/224469667498"
-        }
-      ];
-
-      function headlineOf(title, car) {
-        let text = String(title || "").trim();
-        if (car && text.indexOf("[" + car + "]") === 0) {
-          text = text.slice(car.length + 2).trim();
-        }
-        const head = text.split(" / ")[0].trim();
-        return head || text;
-      }
-
-      function renderPosts(list) {
-        if (!postGrid) return;
-        postGrid.textContent = "";
-
-        if (!Array.isArray(list) || list.length === 0) {
-          const empty = document.createElement("p");
-          empty.className = "post-empty";
-          empty.textContent = "블로그 작업 기록을 불러오지 못했습니다. 위의 ‘블로그 전체 보기’에서 확인하실 수 있습니다.";
-          postGrid.append(empty);
-          return;
-        }
-
-        list.slice(0, 6).forEach((post) => {
-          const card = document.createElement("a");
-          card.className = "post-card";
-          card.href = post.link || "https://blog.naver.com/giri_hun";
-          card.target = "_blank";
-          card.rel = "noopener noreferrer";
-
-          if (post.image) {
-            card.classList.add("has-thumb");
-            const thumb = document.createElement("div");
-            thumb.className = "post-thumb";
-            const thumbImg = document.createElement("img");
-            thumbImg.src = post.image;
-            thumbImg.alt = (post.car || "작업 기록") + " 작업 사진";
-            thumbImg.loading = "lazy";
-            thumbImg.decoding = "async";
-            thumb.append(thumbImg);
-            card.append(thumb);
-          }
-
-          const body = document.createElement("div");
-          body.className = "post-body";
-
-          const meta = document.createElement("div");
-          meta.className = "post-meta";
-          const car = document.createElement("span");
-          car.className = "post-car";
-          car.textContent = post.car || "작업 기록";
-          const date = document.createElement("span");
-          date.textContent = post.pubDate || "";
-          meta.append(car, date);
-
-          const heading = document.createElement("h3");
-          heading.textContent = headlineOf(post.title, post.car);
-          heading.title = post.title || "";
-
-          const desc = document.createElement("p");
-          desc.textContent = post.description || "";
-
-          body.append(meta, heading, desc);
-
-          const more = document.createElement("span");
-          more.className = "post-link";
-          more.textContent = "블로그에서 전체 보기 →";
-
-          card.append(body, more);
-          postGrid.append(card);
-        });
-      }
-
-      async function loadPosts() {
-        try {
-          const res = await fetch("posts.json", { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
-          const list = Array.isArray(data) ? data : data && data.posts;
-          renderPosts(list && list.length ? list : FALLBACK_POSTS);
-        } catch (err) {
-          renderPosts(FALLBACK_POSTS);
-        }
-      }
-
-      loadPosts();
-
-      /* 고객 후기 — reviews.json(네이버 플레이스 방문자 리뷰)을 읽어 그립니다. */
-      const reviewGrid = document.getElementById("review-grid");
-      const reviewKeywords = document.getElementById("review-keywords");
-      const reviewScore = document.getElementById("review-score");
-
-      function starsOf(rating) {
-        const rounded = Math.round(Number(rating) || 0);
-        return "★★★★★".slice(0, rounded) + "☆☆☆☆☆".slice(0, 5 - rounded);
-      }
-
-      function formatReviewDate(value) {
-        const text = String(value || "").slice(0, 10);
-        return text ? text.replace(/-/g, ".") : "";
-      }
-
-      function renderReviews(data) {
-        if (!reviewGrid) return;
-        const list = data && Array.isArray(data.reviews) ? data.reviews : [];
-        const summary = (data && data.summary) || {};
-
-        if (reviewScore && summary.rating) {
-          reviewScore.textContent = "";
-          const stars = document.createElement("span");
-          stars.className = "stars";
-          stars.textContent = starsOf(summary.rating);
-          const num = document.createElement("span");
-          num.className = "score-num";
-          num.textContent = Number(summary.rating).toFixed(1);
-          const count = document.createElement("span");
-          count.className = "score-count";
-          count.textContent = "방문자 리뷰 " + (summary.visitorReviewCount || summary.ratingCount || list.length) + "개";
-          reviewScore.append(stars, num, count);
-        }
-
-        if (reviewKeywords) {
-          reviewKeywords.textContent = "";
-          (Array.isArray(data && data.keywords) ? data.keywords : []).slice(0, 5).forEach((item) => {
-            const chip = document.createElement("span");
-            chip.className = "review-keyword";
-            chip.textContent = item.keyword;
-            const num = document.createElement("span");
-            num.textContent = " " + item.count;
-            chip.append(num);
-            reviewKeywords.append(chip);
-          });
-        }
-
-        reviewGrid.textContent = "";
-
-        if (!list.length) {
-          const empty = document.createElement("p");
-          empty.className = "post-empty";
-          empty.textContent = "후기를 불러오지 못했습니다. 아래 ‘네이버 플레이스에서 리뷰 전체 보기’에서 확인하실 수 있습니다.";
-          reviewGrid.append(empty);
-          return;
-        }
-
-        list.forEach((review) => {
-          const card = document.createElement("article");
-          card.className = "review-card";
-
-          const stars = document.createElement("div");
-          stars.className = "stars";
-          stars.textContent = starsOf(review.rating);
-
-          const text = document.createElement("p");
-          text.className = "review-text";
-          text.textContent = review.text || "";
-          text.title = review.text || "";
-
-          const meta = document.createElement("div");
-          meta.className = "review-meta";
-          const author = document.createElement("span");
-          author.className = "review-author";
-          author.textContent = review.author || "네이버 방문자";
-          const date = document.createElement("span");
-          date.textContent = formatReviewDate(review.date);
-          meta.append(author, date);
-
-          card.append(stars, text, meta);
-          reviewGrid.append(card);
-        });
-      }
-
-      async function loadReviews() {
-        try {
-          const res = await fetch("reviews.json", { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          renderReviews(await res.json());
-        } catch (err) {
-          renderReviews(null);
-        }
-      }
-
-      loadReviews();
-    })();
-  </script>
-
-  <!-- 네이버 애널리틱스 (wcs) -->
-  <script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
-  <script type="text/javascript">
-  if(!wcs_add) var wcs_add = {};
-  wcs_add["wa"] = "8d003eca6433d8";
-  if(window.wcs) {
-    wcs_do();
+  /* ---------------- scroll progress ---------------- */
+  var progress = document.getElementById("progress");
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    var pct = h > 0 ? Math.min(100, Math.max(0, (y / h) * 100)) : 0;
+    progress.style.width = pct + "%";
   }
-  </script>
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------------- reveal ---------------- */
+  var revealItems = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    revealItems.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------------- before / after compare ---------------- */
+  var cmp = document.getElementById("cmp");
+  var knob = document.getElementById("cmpKnob");
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
+  var dragging = false;
+
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+
+  function setP(pct, fromSeg) {
+    var p = clamp(pct, 0, 100);
+    cmp.style.setProperty("--p", p + "%");
+    knob.setAttribute("aria-valuenow", Math.round(p));
+    knob.setAttribute("aria-valuetext", Math.round(p) + "퍼센트 시공 전");
+    if (fromSeg !== true) {
+      segBtns.forEach(function (b) {
+        var v = Number(b.getAttribute("data-p"));
+        b.setAttribute("aria-pressed", Math.abs(v - p) < 2 ? "true" : "false");
+      });
+    }
+  }
+
+  function pFromEvent(ev) {
+    var r = cmp.getBoundingClientRect();
+    var x = ev.clientX - r.left;
+    return (x / r.width) * 100;
+  }
+
+  cmp.addEventListener("pointerdown", function (ev) {
+    dragging = true;
+    cmp.classList.add("dragging");
+    setP(pFromEvent(ev));
+    if (cmp.setPointerCapture) {
+      try { cmp.setPointerCapture(ev.pointerId); } catch (e) {}
+    }
+  });
+
+  cmp.addEventListener("pointermove", function (ev) {
+    if (!dragging) return;
+    setP(pFromEvent(ev));
+  });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    cmp.classList.remove("dragging");
+  }
+
+  cmp.addEventListener("pointerup", endDrag);
+  cmp.addEventListener("pointercancel", endDrag);
+  window.addEventListener("pointerup", endDrag);
+
+  knob.addEventListener("keydown", function (ev) {
+    var now = Number(knob.getAttribute("aria-valuenow")) || 52;
+    var step = ev.shiftKey ? 10 : 4;
+    if (ev.key === "ArrowLeft") { setP(now - step); ev.preventDefault(); }
+    else if (ev.key === "ArrowRight") { setP(now + step); ev.preventDefault(); }
+    else if (ev.key === "Home") { setP(0); ev.preventDefault(); }
+    else if (ev.key === "End") { setP(100); ev.preventDefault(); }
+  });
+
+  segBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      segBtns.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      setP(Number(b.getAttribute("data-p")), true);
+    });
+  });
+
+  setP(52, true);
+
+  /* ---------------- paint layers ---------------- */
+  var LAYERS = [
+    {
+      tag: "CLEAR COAT",
+      name: "클리어코트",
+      thick: "45 – 55 μm",
+      role: "투명 보호층 · 광택이 사는 곳",
+      body: "자외선과 산성비, 세차 기스로부터 색을 지키는 가장 바깥층입니다. 폴리싱은 이 층의 손상만 최소한으로 정리해 광을 되찾고, 세라믹 코팅은 이 층 위에 막을 한 겹 얹어 수명을 늘립니다.",
+      note: "연마는 클리어코트를 최대한 남기는 방향으로 합니다. 필요한 만큼만, 단계를 나눠서."
+    },
+    {
+      tag: "BASE COAT",
+      name: "베이스코트",
+      thick: "15 – 25 μm",
+      role: "색 · 펄 · 메탈릭",
+      body: "차량의 색과 펄, 메탈릭감이 나오는 층입니다. 한 번 손상되면 원래대로 되돌리기 어렵기 때문에, 클리어코트를 지키는 일이 곧 색을 지키는 일이 됩니다.",
+      note: "광택 작업은 이 층을 건드리지 않는 선에서 끝냅니다."
+    },
+    {
+      tag: "PRIMER",
+      name: "프라이머",
+      thick: "방청 · 밀착",
+      role: "도장의 바탕",
+      body: "강판과 도장이 단단히 붙도록 잡아 주는 층입니다. 방청과 밀착을 담당해 도장면 전체가 오래 버티게 합니다. 이 층까지 문제가 생기면 폴리싱만으로는 해결되지 않습니다.",
+      note: "이 층까지 손상된 부위는 폴리싱이 아니라 판금·도장 상담으로 안내드립니다."
+    },
+    {
+      tag: "STEEL PANEL",
+      name: "스틸 패널",
+      thick: "차체 강판",
+      role: "차체의 기준면",
+      body: "모든 도장층이 얹히는 바탕입니다. 입고 시 이 위에 쌓인 표면 상태를 LED 조명으로 확인하고, 차량마다 다른 공정과 강도를 정합니다.",
+      note: "같은 색, 같은 차라도 도장면 상태는 다릅니다. 정해진 세트가 아니라 확인 후 작업합니다."
+    }
+  ];
+
+  var lpIndex = document.getElementById("lpIndex");
+  var lpName = document.getElementById("lpName");
+  var lpThick = document.getElementById("lpThick");
+  var lpRole = document.getElementById("lpRole");
+  var lpBody = document.getElementById("lpBody");
+  var lpNoteText = document.getElementById("lpNoteText");
+  var layerPanel = document.querySelector(".layer-panel");
+  var layGroups = Array.prototype.slice.call(document.querySelectorAll(".diagram .lay"));
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".layer-tabs button"));
+  var ticks = Array.prototype.slice.call(document.querySelectorAll(".diagram .tick"));
+  var tickTexts = [document.getElementById("tb0"), document.getElementById("tb1"), document.getElementById("tb2"), document.getElementById("tb3")];
+
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+  function selectLayer(i) {
+    var d = LAYERS[i];
+    if (!d) return;
+
+    lpIndex.textContent = pad(i + 1) + " / 04 · " + d.tag;
+    lpName.textContent = d.name;
+    lpThick.textContent = d.thick;
+    lpRole.textContent = d.role;
+    lpBody.textContent = d.body;
+    lpNoteText.textContent = d.note;
+
+    if (!reduceMotion) {
+      layerPanel.classList.remove("fade-swap");
+      void layerPanel.offsetWidth;
+      layerPanel.classList.add("fade-swap");
+    }
+
+    layGroups.forEach(function (g, gi) {
+      var on = gi === i;
+      g.classList.toggle("on", on);
+      g.setAttribute("aria-pressed", on ? "true" : "false");
+      var hit = g.querySelector(".hit");
+      if (hit) hit.setAttribute("stroke", on ? "#B8860B" : "transparent");
+    });
+
+    tabBtns.forEach(function (b, bi) {
+      b.setAttribute("aria-pressed", bi === i ? "true" : "false");
+    });
+
+    ticks.forEach(function (t, ti) { t.classList.toggle("on", ti === i); });
+    tickTexts.forEach(function (t, ti) { if (t) t.classList.toggle("on", ti === i); });
+  }
+
+  layGroups.forEach(function (g, gi) {
+    g.addEventListener("click", function () { selectLayer(gi); });
+    g.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") {
+        ev.preventDefault();
+        selectLayer(gi);
+      }
+    });
+  });
+
+  tabBtns.forEach(function (b, bi) {
+    b.addEventListener("click", function () { selectLayer(bi); });
+  });
+
+  selectLayer(0);
+
+  /* ---------------- quote builder ---------------- */
+  var PHONE = "01072317219";
+  var state = { car: "세단", services: ["광택"], timing: "상담 후 결정" };
+
+  var qtext = document.getElementById("qtext");
+  var smsBtn = document.getElementById("smsBtn");
+  var copyBtn = document.getElementById("copyBtn");
+
+  function buildText() {
+    var car = state.car || "상담 후 결정";
+    var svc = state.services.length ? state.services.join(", ") : "상담 후 결정";
+    return "[기리 랩 문의]\n차종: " + car + "\n희망 시공: " + svc + "\n희망 시기: " + state.timing;
+  }
+
+  function renderQuote() {
+    var text = buildText();
+    qtext.textContent = text;
+    smsBtn.setAttribute("href", "sms:" + PHONE + "?body=" + encodeURIComponent(text));
+  }
+
+  function wireSingle(id, key) {
+    var root = document.getElementById(id);
+    var btns = Array.prototype.slice.call(root.querySelectorAll(".chip"));
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        state[key] = b.getAttribute("data-val");
+        renderQuote();
+      });
+    });
+  }
+
+  wireSingle("carChips", "car");
+  wireSingle("timeChips", "timing");
+
+  (function wireMulti() {
+    var root = document.getElementById("svcChips");
+    var btns = Array.prototype.slice.call(root.querySelectorAll(".chip"));
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var val = b.getAttribute("data-val");
+        var on = b.getAttribute("aria-pressed") === "true";
+        b.setAttribute("aria-pressed", on ? "false" : "true");
+        var idx = state.services.indexOf(val);
+        if (on && idx > -1) state.services.splice(idx, 1);
+        else if (!on && idx === -1) state.services.push(val);
+        renderQuote();
+      });
+    });
+  })();
+
+  renderQuote();
+
+  /* ---------------- toast + copy ---------------- */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 2200);
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function selectMessage() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(qtext);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var text = buildText();
+    function done(ok) {
+      if (ok) {
+        showToast("문구를 복사했습니다. 문자에 붙여넣어 보내주세요.");
+      } else {
+        selectMessage();
+        showToast("이 화면에서는 자동 복사가 안 됩니다. 위 문구를 길게 눌러 복사해 주세요.");
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  });
+
+  /* 웹에서는 문자 앱이 그대로 열립니다. 문자 앱이 없는 환경(PC 브라우저 등)에서만 복사 안내를 띄웁니다. */
+  smsBtn.addEventListener("click", function () {
+    smsBtn.setAttribute("href", "sms:" + PHONE + "?body=" + encodeURIComponent(buildText()));
+
+    var fallbackTimer = setTimeout(function () {
+      if (document.visibilityState === "visible" && document.hasFocus()) {
+        selectMessage();
+        showToast("문자 앱이 열리지 않으면 위 문구를 길게 눌러 복사해 보내주세요.");
+      }
+    }, 1600);
+
+    function cancelFallback() {
+      clearTimeout(fallbackTimer);
+    }
+
+    window.addEventListener("blur", cancelFallback, { once: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState !== "visible") cancelFallback();
+    }, { once: true });
+  });
+
+  /* ---------------- 최근 작업 기록 (posts.json · 매일 03:10 갱신) ---------------- */
+  var wlList = document.getElementById("wlList");
+
+  /* 브랜드명을 앞세우지 않는 표기 — 시안과 같은 기준(수입 세단)으로 보여줍니다. */
+  function displayCar(name) {
+    var car = String(name || "").trim();
+    if (/bmw|i7/i.test(car)) return "수입 세단";
+    return car || "작업 기록";
+  }
+
+  function headlineOf(title) {
+    var text = String(title || "").trim().replace(/^\[[^\]]*\]\s*/, "");
+    var head = text.split(" / ")[0].trim();
+    return head || text;
+  }
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function renderPosts(list) {
+    if (!wlList || !Array.isArray(list) || !list.length) return;
+    var frag = document.createDocumentFragment();
+
+    list.slice(0, 6).forEach(function (post, i) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = post.link || "https://blog.naver.com/giri_hun";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+
+      var num = document.createElement("span");
+      num.className = "wl-n";
+      num.textContent = pad2(i + 1);
+
+      var main = document.createElement("span");
+      main.className = "wl-main";
+
+      var top = document.createElement("span");
+      top.className = "wl-top";
+      var carEl = document.createElement("b");
+      carEl.textContent = displayCar(post.car);
+      var dateEl = document.createElement("span");
+      dateEl.className = "wl-d";
+      dateEl.textContent = post.pubDate || "";
+      top.append(carEl, dateEl);
+
+      var title = document.createElement("span");
+      title.className = "wl-t";
+      title.textContent = headlineOf(post.title);
+
+      main.append(top, title);
+
+      var ar = document.createElement("span");
+      ar.className = "wl-ar";
+      ar.setAttribute("aria-hidden", "true");
+      ar.textContent = "↗";
+
+      a.append(num, main, ar);
+      li.append(a);
+      frag.append(li);
+    });
+
+    wlList.textContent = "";
+    wlList.append(frag);
+  }
+
+  function loadPosts() {
+    if (!wlList || !window.fetch) return;
+    fetch("posts.json", { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var list = Array.isArray(data) ? data : data && data.posts;
+        renderPosts(list);
+      })
+      .catch(function () {
+        /* 실패하면 시안의 기본 목록을 그대로 둡니다. */
+      });
+  }
+
+  loadPosts();
+
+  /* ---------------- 고객 후기 (reviews.json · 매월 9일 갱신) ---------------- */
+  var revScore = document.getElementById("revScore");
+  var revDate = document.getElementById("revDate");
+  var revKw = document.getElementById("revKw");
+  var revGrid = document.getElementById("revGrid");
+
+  function starsOf(rating) {
+    var rounded = Math.round(Number(rating) || 0);
+    if (rounded < 0) rounded = 0;
+    if (rounded > 5) rounded = 5;
+    return "★★★★★".slice(0, rounded) + "☆☆☆☆☆".slice(0, 5 - rounded);
+  }
+
+  function reviewDate(value) {
+    var text = String(value || "").slice(0, 10);
+    return text ? text.replace(/-/g, ".") : "";
+  }
+
+  function renderReviews(data) {
+    if (!data) return;
+    var list = Array.isArray(data.reviews) ? data.reviews : [];
+    var summary = data.summary || {};
+
+    if (revScore && summary.rating) {
+      revScore.textContent = "";
+      var stars = document.createElement("span");
+      stars.className = "stars";
+      stars.setAttribute("aria-hidden", "true");
+      stars.textContent = starsOf(summary.rating);
+      var num = document.createElement("b");
+      num.textContent = Number(summary.rating).toFixed(1);
+      revScore.append(stars, num, document.createTextNode(" 방문자 리뷰 " + (summary.visitorReviewCount || summary.ratingCount || list.length) + "개"));
+    }
+
+    if (revDate && data.capturedAt) {
+      revDate.textContent = reviewDate(data.capturedAt) + " 확인";
+    }
+
+    if (revKw && Array.isArray(data.keywords) && data.keywords.length) {
+      revKw.textContent = "";
+      data.keywords.slice(0, 5).forEach(function (item) {
+        var chip = document.createElement("span");
+        var count = document.createElement("i");
+        count.textContent = item.count;
+        chip.append(document.createTextNode(item.keyword), count);
+        revKw.append(chip);
+      });
+    }
+
+    if (revGrid && list.length) {
+      revGrid.textContent = "";
+      list.slice(0, 3).forEach(function (review) {
+        var card = document.createElement("article");
+        card.className = "rcard";
+
+        var stars = document.createElement("span");
+        stars.className = "stars";
+        stars.setAttribute("aria-hidden", "true");
+        stars.textContent = starsOf(review.rating);
+
+        var text = document.createElement("p");
+        text.textContent = review.text || "";
+
+        var meta = document.createElement("div");
+        meta.className = "rmeta";
+        var author = document.createElement("b");
+        author.textContent = review.author || "네이버 방문자";
+        var date = document.createElement("span");
+        date.textContent = reviewDate(review.date);
+        meta.append(author, date);
+
+        card.append(stars, text, meta);
+        revGrid.append(card);
+      });
+    }
+  }
+
+  function loadReviews() {
+    if (!revGrid || !window.fetch) return;
+    fetch("reviews.json", { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(renderReviews)
+      .catch(function () {
+        /* 실패하면 시안의 기본 후기를 그대로 둡니다. */
+      });
+  }
+
+  loadReviews();
+})();
+</script>
+
+<!-- 네이버 애널리틱스 (wcs) -->
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "8d003eca6433d8";
+if(window.wcs) {
+  wcs_do();
+}
+</script>
 </body>
 </html>
