@@ -1831,6 +1831,178 @@
       transition: none;
     }
   }
+
+  /* ---------- 작업일지 하단 채널 배너 (시안 C) ---------- */
+  .promo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 20px;
+  }
+
+  .banner {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    align-content: start;
+    min-width: 0;
+    padding: 15px 13px 14px;
+    border-radius: 14px;
+    background: linear-gradient(158deg, #191d24 0%, #101317 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .banner::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212, 168, 83, 0.7), rgba(212, 168, 83, 0.05));
+  }
+
+  .banner svg {
+    width: 17px;
+    height: 17px;
+    margin-bottom: 7px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--gold);
+  }
+
+  .banner b {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .banner small {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--muted-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .banner .arw {
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--muted-2);
+  }
+
+  .banner:hover {
+    border-color: rgba(212, 168, 83, 0.36);
+  }
+
+  /* ---------- 푸터 채널 칩 (시안 C) ---------- */
+  .chan-block {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .chan-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .chan-head h4 {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .chan-head .mono {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--muted-2);
+  }
+
+  .chan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .chan-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: #dfe3e8;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+
+  .chan-chip svg {
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    color: var(--muted);
+  }
+
+  .chan-chip span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chan-chip i {
+    margin-left: auto;
+    font-style: normal;
+    font-size: 11px;
+    color: var(--muted-2);
+  }
+
+  .chan-chip:hover {
+    border-color: rgba(212, 168, 83, 0.34);
+    background: rgba(212, 168, 83, 0.06);
+    color: var(--ink);
+  }
+
+  @media (min-width: 880px) {
+    .promo {
+      max-width: 720px;
+    }
+    .banner {
+      padding: 18px 16px 16px;
+    }
+    .banner b {
+      font-size: 14.5px;
+    }
+    /* .foot-in이 2단 그리드이므로 채널 블록·저작권 줄은 한 줄 전체를 쓰게 한다 */
+    .chan-block,
+    .foot-note {
+      grid-column: 1 / -1;
+    }
+  }
 </style>
 </head>
 
@@ -2256,6 +2428,21 @@
         </ol>
       </div>
 
+      <div class="promo reveal">
+        <a class="banner" href="https://www.instagram.com/giri_lab_hun/" target="_blank" rel="noopener noreferrer">
+          <span class="arw" aria-hidden="true">↗</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor" stroke="none"/></svg>
+          <b>인스타그램</b>
+          <small>@giri_lab_hun</small>
+        </a>
+        <a class="banner" href="https://blog.naver.com/giri_hun" target="_blank" rel="noopener noreferrer">
+          <span class="arw" aria-hidden="true">↗</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 17.4V6.6l9.6 10.8V6.6"/></svg>
+          <b>네이버 블로그</b>
+          <small>작업일지 원문</small>
+        </a>
+      </div>
+
       <div class="sub-head reveal">
         <h3>고객 후기</h3>
         <span class="mono">NAVER PLACE · VISITOR REVIEW</span>
@@ -2403,13 +2590,19 @@
       <div><dt>주차</dt><dd>건물 옆 전용 주차장 무료</dd></div>
     </dl>
 
-    <div class="foot-links">
-      <a href="https://blog.naver.com/giri_hun" target="_blank" rel="noopener noreferrer">네이버 블로그</a>
-      <a href="https://www.instagram.com/giri_lab_hun/" target="_blank" rel="noopener noreferrer">인스타그램</a>
-      <a href="https://www.threads.com/@giri_lab_hun" target="_blank" rel="noopener noreferrer">스레드</a>
-      <a href="https://naver.me/FpwCe94I" target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
-      <a href="https://maps.google.com/?cid=11072926748280358876" target="_blank" rel="noopener noreferrer">구글 지도</a>
-      <a href="sms:01072317219">문자 문의</a>
+    <div class="chan-block">
+      <div class="chan-head">
+        <h4>채널</h4>
+        <span class="mono">ALL CHANNELS</span>
+      </div>
+      <div class="chan-grid">
+        <a class="chan-chip" href="https://www.threads.com/@giri_lab_hun" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11.6" cy="11.6" r="3.9"/><path d="M15.5 11.6v1.6a2.6 2.6 0 0 0 5.2 0v-1.6a9.1 9.1 0 1 0-3.7 7.4"/></svg><span>스레드</span><i aria-hidden="true">↗</i></a>
+        <a class="chan-chip" href="https://naver.me/FpwCe94I" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s6.4-5.6 6.4-10.4a6.4 6.4 0 1 0-12.8 0C5.6 15 12 20.6 12 20.6z"/><circle cx="12" cy="10.1" r="2.4"/></svg><span>네이버 플레이스</span><i aria-hidden="true">↗</i></a>
+        <a class="chan-chip" href="https://maps.google.com/?cid=11072926748280358876" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.9 3.6 5.9v14.2L9 18.1l6 2 5.4-2V3.9L15 5.9 9 3.9z"/><path d="M9 3.9v14.2M15 5.9v14.2"/></svg><span>구글 지도</span><i aria-hidden="true">↗</i></a>
+        <a class="chan-chip" href="sms:01072317219"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 11.7a7.6 7.6 0 0 1-11 6.8L4 19.9l1.5-4.6a7.6 7.6 0 1 1 14.6-3.6z"/></svg><span>문자 문의</span><i aria-hidden="true">↗</i></a>
+        <a class="chan-chip" href="https://blog.naver.com/giri_hun" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 17.4V6.6l9.6 10.8V6.6"/></svg><span>네이버 블로그</span><i aria-hidden="true">↗</i></a>
+        <a class="chan-chip" href="https://www.instagram.com/giri_lab_hun/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor" stroke="none"/></svg><span>인스타그램</span><i aria-hidden="true">↗</i></a>
+      </div>
     </div>
 
     <div class="foot-note">
