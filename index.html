@@ -1386,12 +1386,9 @@
 
   @media (min-width: 880px) {
     .worklog {
-      grid-template-columns: 0.82fr 1.18fr;
+      grid-template-columns: 1.12fr 1fr;
       gap: clamp(22px, 3.4vw, 40px);
       align-items: stretch;
-    }
-    .wl-photo {
-      height: 100%;
     }
   }
 
@@ -1558,8 +1555,9 @@
   }
 
   /* ---------- 최근 작업 기록 · 시안 1 (목록 왼쪽 차량 썸네일) ---------- */
+  /* 큰 사진은 세로로 늘리지 않고 가로가 더 긴 4:3 비율 유지 */
   .wl1 .wl-photo {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
   }
 
   .wl1 .wl-photo figcaption {
@@ -1567,8 +1565,8 @@
   }
 
   .wl1 .wl-list a {
-    grid-template-columns: 88px minmax(0, 1fr) 14px;
-    gap: 13px;
+    grid-template-columns: 76px minmax(0, 1fr) 14px;
+    gap: 12px;
     align-items: center;
     padding: 11px 4px 11px 0;
   }
@@ -1604,7 +1602,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 88px;
+    width: 76px;
     aspect-ratio: 4 / 3;
     border-radius: 10px;
     overflow: hidden;
@@ -1659,17 +1657,26 @@
   }
 
   @media (min-width: 880px) {
-    /* 사진을 목록 높이에 맞춰 늘리면 썸네일 목록과 균형이 크게 어긋나므로,
-       데스크톱에서는 큰 사진을 칸 높이에 맞춰 채운다. */
+    /* 큰 사진은 4:3 가로 비율 그대로 두고, 오른쪽 1~6번 목록은
+       사진 높이에 맞춰 줄 간격을 고르게 분배해 좌우 밸런스를 맞춘다. */
     .wl1 {
       align-items: stretch;
     }
     .wl1 .wl-photo {
-      height: 100%;
-      aspect-ratio: auto;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      align-self: center;
     }
     .wl1 .wl-photo .wl-slide {
-      object-position: 62% 55%;
+      object-position: 62% 50%;
+    }
+    .wl1 .wl-list {
+      align-self: stretch;
+      grid-auto-rows: minmax(min-content, 1fr);
+    }
+    .wl1 .wl-list a {
+      height: 100%;
+      padding: 3px 4px 3px 0;
     }
   }
 
@@ -2145,7 +2152,7 @@
   /* ---------- 작업일지 하단 채널 배너 (시안 C) ---------- */
   .promo {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 9px;
     margin-top: 20px;
   }
@@ -2297,9 +2304,25 @@
     color: var(--ink);
   }
 
+  /* 시공 차종 도감 카드 — 인스타·블로그 카드와 같은 크기·패딩에 골드 테두리만 은은하게 */
+  .banner-gold {
+    background: linear-gradient(135deg, rgba(212, 168, 83, 0.16) 0%, rgba(212, 168, 83, 0.04) 46%, rgba(255, 255, 255, 0.02) 100%);
+    border-color: rgba(212, 168, 83, 0.3);
+  }
+
+  .banner-gold::before {
+    background: linear-gradient(90deg, rgba(212, 168, 83, 0.85), rgba(212, 168, 83, 0.06));
+  }
+
+  .banner-gold:hover {
+    border-color: rgba(212, 168, 83, 0.6);
+    background: linear-gradient(135deg, rgba(212, 168, 83, 0.22) 0%, rgba(212, 168, 83, 0.06) 46%, rgba(255, 255, 255, 0.03) 100%);
+  }
+
   @media (min-width: 880px) {
+    /* 인스타그램 · 네이버 블로그 · 시공 차종 도감 3열 같은 크기 */
     .promo {
-      max-width: 720px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .banner {
       padding: 18px 16px 16px;
@@ -2314,104 +2337,6 @@
     }
   }
 
-  /* ---------- 시공 차종 도감 연결 배너 ---------- */
-  .archive-link {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 12px;
-    padding: 14px 15px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, rgba(212, 168, 83, 0.16) 0%, rgba(212, 168, 83, 0.04) 46%, rgba(255, 255, 255, 0.02) 100%);
-    border: 1px solid rgba(212, 168, 83, 0.3);
-    overflow: hidden;
-    transition: border-color 0.2s, background 0.2s;
-  }
-
-  .archive-link::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(212, 168, 83, 0.85), rgba(212, 168, 83, 0.06));
-  }
-
-  .archive-link:hover {
-    border-color: rgba(212, 168, 83, 0.6);
-    background: linear-gradient(135deg, rgba(212, 168, 83, 0.22) 0%, rgba(212, 168, 83, 0.06) 46%, rgba(255, 255, 255, 0.03) 100%);
-  }
-
-  .al-ico {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: rgba(212, 168, 83, 0.16);
-    border: 1px solid rgba(212, 168, 83, 0.3);
-    color: var(--gold);
-  }
-
-  .al-ico svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .al-text {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    min-width: 0;
-  }
-
-  .al-text b {
-    font-size: 13.5px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  .al-text small {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0;
-    color: var(--muted);
-  }
-
-  .al-ar {
-    margin-left: auto;
-    flex: 0 0 auto;
-    font-size: 15px;
-    color: #e8c88a;
-    transition: transform 0.2s;
-  }
-
-  .archive-link:hover .al-ar {
-    transform: translateX(3px);
-  }
-
-  @media (min-width: 880px) {
-    .archive-link {
-      max-width: 720px;
-      padding: 16px 17px;
-    }
-    .al-text b {
-      font-size: 14.5px;
-    }
-    .al-text small {
-      font-size: 11.5px;
-    }
-  }
 </style>
 </head>
 
@@ -2870,18 +2795,13 @@
           <b>네이버 블로그</b>
           <small>작업일지 원문</small>
         </a>
-      </div>
-
-      <a class="archive-link reveal" href="vehicles.html" aria-label="브랜드·세대별 시공 차종 도감 — 68개 차종 기록 전체 보기">
-        <span class="al-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/></svg>
-        </span>
-        <span class="al-text">
+        <a class="banner banner-gold" href="vehicles.html" aria-label="브랜드·세대별 시공 차종 도감 — 68개 차종 기록 전체 보기">
+          <span class="arw" aria-hidden="true">→</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/></svg>
           <b>브랜드·세대별 시공 차종 도감</b>
           <small>68개 차종 기록 전체 보기</small>
-        </span>
-        <span class="al-ar" aria-hidden="true">→</span>
-      </a>
+        </a>
+      </div>
 
       <div class="sub-head reveal">
         <h3>고객 후기</h3>

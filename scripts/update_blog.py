@@ -34,8 +34,9 @@ from PIL import Image
 RSS_URL = "https://rss.blog.naver.com/giri_hun.xml"
 POST_COUNT = 6
 SUMMARY_LIMIT = 90
-IMAGE_MAX_SIDE = 800
-IMAGE_QUALITY = 80
+IMAGE_MAX_SIDE = 1600
+IMAGE_QUALITY = 82
+HIGH_RES_TYPE = "w2000"
 MOBILE_POST_URL = "https://m.blog.naver.com/giri_hun/{log_no}"
 BLOG_REFERER = "https://m.blog.naver.com/"
 ROOT = Path(__file__).resolve().parent.parent
@@ -169,11 +170,37 @@ def find_og_image(log_no: str) -> str:
     return url
 
 
+def highres_candidates(og_url: str) -> list[str]:
+    """og:image(썸네일) 주소에서 원본 고해상도 후보 주소들을 만듭니다.
+
+    네이버 og:image는 blogthumb.pstatic.net의 축소 썸네일(?type=w2)이라
+    같은 경로의 원본(postfiles.pstatic.net)에 type=w2000을 붙여 고해상도로 받는다.
+    """
+    base = og_url.split("?")[0]
+    base = re.sub(r"^https?://blogthumb\.pstatic\.net/", "https://postfiles.pstatic.net/", base)
+    # 마지막에는 og:image 원래 주소로 폴백
+    return [f"{base}?type={HIGH_RES_TYPE}", f"{base}?type=w966", og_url]
+
+
 def save_thumbnail(image_url: str, dest: Path) -> tuple[int, int]:
-    """대표 이미지를 내려받아 max 800px / JPEG q80으로 저장합니다."""
-    raw = fetch(image_url, mobile=True, referer=BLOG_REFERER)
-    with Image.open(io.BytesIO(raw)) as im:
-        im = im.convert("RGB")
+    """대표 이미지를 내려받아 max 1600px / JPEG q82으로 저장합니다.
+
+    고해상도 후보 주소부터 차례로 시도하고, 모두 실패하면 원래 주소로 받습니다.
+    """
+    im = None
+    last_error: Exception | None = None
+    for candidate in highres_candidates(image_url):
+        try:
+            raw = fetch(candidate, mobile=True, referer=BLOG_REFERER)
+            with Image.open(io.BytesIO(raw)) as opened:
+                opened.load()
+                im = opened.convert("RGB")
+            break
+        except Exception as exc:  # noqa: BLE001 - 다음 후보 주소로 폴백
+            last_error = exc
+    if im is None:
+        raise RuntimeError(f"대표 이미지를 받지 못했습니다: {last_error}")
+    with im:
         if max(im.size) > IMAGE_MAX_SIDE:
             im.thumbnail((IMAGE_MAX_SIDE, IMAGE_MAX_SIDE), Image.LANCZOS)
         dest.parent.mkdir(parents=True, exist_ok=True)
