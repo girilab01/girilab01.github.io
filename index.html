@@ -2099,6 +2099,105 @@
       grid-column: 1 / -1;
     }
   }
+
+  /* ---------- 시공 차종 도감 연결 배너 ---------- */
+  .archive-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 14px 15px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(212, 168, 83, 0.16) 0%, rgba(212, 168, 83, 0.04) 46%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(212, 168, 83, 0.3);
+    overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .archive-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212, 168, 83, 0.85), rgba(212, 168, 83, 0.06));
+  }
+
+  .archive-link:hover {
+    border-color: rgba(212, 168, 83, 0.6);
+    background: linear-gradient(135deg, rgba(212, 168, 83, 0.22) 0%, rgba(212, 168, 83, 0.06) 46%, rgba(255, 255, 255, 0.03) 100%);
+  }
+
+  .al-ico {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(212, 168, 83, 0.16);
+    border: 1px solid rgba(212, 168, 83, 0.3);
+    color: var(--gold);
+  }
+
+  .al-ico svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .al-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .al-text b {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .al-text small {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  .al-ar {
+    margin-left: auto;
+    flex: 0 0 auto;
+    font-size: 15px;
+    color: #e8c88a;
+    transition: transform 0.2s;
+  }
+
+  .archive-link:hover .al-ar {
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 880px) {
+    .archive-link {
+      max-width: 720px;
+      padding: 16px 17px;
+    }
+    .al-text b {
+      font-size: 14.5px;
+    }
+    .al-text small {
+      font-size: 11.5px;
+    }
+  }
 </style>
 </head>
 
@@ -2538,6 +2637,17 @@
           <small>작업일지 원문</small>
         </a>
       </div>
+
+      <a class="archive-link reveal" href="vehicles.html" aria-label="브랜드·세대별 시공 차종 도감 — 68개 차종 기록 전체 보기">
+        <span class="al-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/></svg>
+        </span>
+        <span class="al-text">
+          <b>브랜드·세대별 시공 차종 도감</b>
+          <small>68개 차종 기록 전체 보기</small>
+        </span>
+        <span class="al-ar" aria-hidden="true">→</span>
+      </a>
 
       <div class="sub-head reveal">
         <h3>고객 후기</h3>
